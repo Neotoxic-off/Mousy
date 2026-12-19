@@ -424,3 +424,10 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Mousy
+*.msixupload
+.idea/
+
+# Official vendor product pictures: personal build only, never published (decision in .chef.md).
+src/Mousy.Desktop/Assets/Devices/

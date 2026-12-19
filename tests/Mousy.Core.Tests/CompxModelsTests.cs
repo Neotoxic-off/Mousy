@@ -1,0 +1,106 @@
+using Mousy.Core;
+using Mousy.Core.Protocols.WlMouse;
+
+namespace Mousy.Core.Tests;
+
+// Lamzu models on the WLMOUSE (CompX) protocol: OpenMouse src/lamzu/index.ts.
+public sealed class CompxModelsTests
+{
+    private static readonly Func<TimeSpan, CancellationToken, Task> NoDelay = (_, _) => Task.CompletedTask;
+
+    [Theory]
+    [InlineData(0x373E, 0x001C, "Lamzu Maya X", 30000, new[] { 125, 250, 500, 1000 })]
+    [InlineData(0x373E, 0x001E, "Lamzu Maya X", 30000, new[] { 500, 1000, 2000, 4000, 8000 })]
+    [InlineData(0x37B0, 0x0010, "Lamzu Inca", 30000, new[] { 500, 1000, 2000, 4000, 8000 })]
+    [InlineData(0x37B0, 0x0030, "Lamzu Thorn V2 (54H20)", 50000, new[] { 500, 1000, 2000, 4000, 8000 })]
+    public void CompxLimitsOf_LamzuModel_IsItsOpenMouseRatesAndDpiCeiling(int vendorId, int productId, string name, int maxDpi, int[] rates)
+    {
+        MouseLimits? limits = DeviceCatalog.CompxLimitsOf((ushort)vendorId, (ushort)productId);
+
+        DeviceCatalog.Find((ushort)vendorId, (ushort)productId)?.Name.Should().Be(name);
+        limits.Should().Be(new MouseLimits(50, maxDpi, 50, rates));
+    }
+
+    [Theory]
+    [InlineData(0x36A7, 0xA866)]
+    [InlineData(0x373E, 0x006A)]
+    [InlineData(0x37B0, 0x000A)]
+    public void CompxLimitsOf_WlMouseOtherBrandOrBootloaderId_IsNull(int vendorId, int productId)
+    {
+        DeviceCatalog.CompxLimitsOf((ushort)vendorId, (ushort)productId).Should().BeNull();
+    }
+
+    [Fact]
+    public void Catalog_EveryLamzuModel_IsReadOnlyWithMacrosBlockedAndNoWlMouseOnlyFeature()
+    {
+        DeviceCatalog.All.Where(device => device.VendorId is 0x373E or 0x37B0).Should().HaveCount(24).And.AllSatisfy(device =>
+        {
+            device.Support.Should().Be(DeviceSupport.ReadOnly);
+            device.Features.Should().Contain(new FeatureSupport(DeviceFeature.Macros, FeatureState.Blocked));
+            device.Features.Select(feature => feature.Feature).Should().NotIntersectWith(
+                [DeviceFeature.TurboMode, DeviceFeature.AngleTuning, DeviceFeature.Profiles, DeviceFeature.ButtonRemap, DeviceFeature.ReceiverScreen]);
+        });
+    }
+
+    [Fact]
+    public async Task ReadStatusAsync_LamzuFeatures_ReadsOnlyListedSettingsAndReportsModelLimits()
+    {
+        using FakeHidTransport transport = new FakeHidTransport();
+        transport.Reply(LamzuReplies);
+        MouseLimits limits = DeviceCatalog.CompxLimitsOf(0x37B0, 0x0030) ?? throw new InvalidOperationException("Thorn V2 limits missing.");
+        HashSet<DeviceFeature> listed = [.. (DeviceCatalog.Find(0x37B0, 0x0030)?.Features ?? []).Select(feature => feature.Feature)];
+        using WlMouseDriver driver = new WlMouseDriver(transport, new HashSet<DeviceFeature>(), isWireless: false, NoDelay, limits, listed);
+
+        MouseStatus? status = await driver.ReadStatusAsync(TestContext.Current.CancellationToken);
+
+        status.Should().NotBeNull();
+        status!.Limits.MaxDpi.Should().Be(50000);
+        status.Settings.Select(setting => setting.Feature).Should().Equal(
+            DeviceFeature.LiftOffDistance, DeviceFeature.Debounce, DeviceFeature.MotionSync, DeviceFeature.RippleControl, DeviceFeature.HyperMode, DeviceFeature.SleepTimeout);
+        status.Profiles.Should().BeNull();
+        status.Buttons.Should().BeEmpty();
+        transport.Sent.Should().HaveCount(LamzuReplies.Length);
+    }
+
+    [Theory]
+    [InlineData(40000, 50000)]
+    [InlineData(30000, 30000)]
+    public void RequireValidDpi_WithinTheModelCeiling_Passes(int dpi, int maxDpi)
+    {
+        Action act = () => WlMouseProtocol.RequireValidDpi(dpi, new MouseLimits(50, maxDpi, 50, [1000]));
+
+        act.Should().NotThrow();
+    }
+
+    [Theory]
+    [InlineData(40000, 30000)]
+    [InlineData(25, 30000)]
+    [InlineData(1025, 30000)]
+    public void RequireValidDpi_OutsideTheModelLimits_Throws(int dpi, int maxDpi)
+    {
+        Action act = () => WlMouseProtocol.RequireValidDpi(dpi, new MouseLimits(50, maxDpi, 50, [1000]));
+
+        act.Should().ThrowExactly<ArgumentOutOfRangeException>();
+    }
+
+    // Firmware, battery, profile, DPI table, active stage, polling, then the Lamzu settings in WlMouseProtocol.Settings
+    // order (angle snapping unsupported); no turbo, angle tuning, button combination, profile or button reads.
+    private static byte[][] LamzuReplies =>
+        [
+            Hex("00" + "A1000210" + "0081" + "00000102"),
+            Hex("00" + "A1000202" + "0083" + "0055"),
+            Hex("00" + "A1000201" + "0085" + "01"),
+            Hex("00" + "A100020A" + "0181" + "0102" + "03200320" + "06400640"),
+            Hex("00" + "A1000202" + "0182" + "0101"),
+            Hex("00" + "A1000202" + "0180" + "0110"),
+            Hex("00" + "A1000203" + "0188" + "018700"),
+            Hex("00" + "A1000202" + "0088" + "0104"),
+            Hex("00" + "A1000202" + "0189" + "0101"),
+            Hex("00" + "A2000200" + "0184"),
+            Hex("00" + "A1000202" + "018A" + "0100"),
+            Hex("00" + "A1000202" + "018B" + "0101"),
+            Hex("00" + "A1000203" + "0087" + "01FFFF"),
+        ];
+
+    private static byte[] Hex(string hex) => Convert.FromHexString(hex);
+}

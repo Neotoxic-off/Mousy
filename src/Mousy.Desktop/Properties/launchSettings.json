@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Mousy.Desktop (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Mousy.Desktop (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
