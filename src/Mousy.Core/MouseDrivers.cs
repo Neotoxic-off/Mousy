@@ -1,5 +1,11 @@
+using Mousy.Core.Protocols.EndgameGear;
+using Mousy.Core.Protocols.Finalmouse;
+using Mousy.Core.Protocols.Glorious;
 using Mousy.Core.Protocols.Logitech;
+using Mousy.Core.Protocols.Ninjutso;
 using Mousy.Core.Protocols.Razer;
+using Mousy.Core.Protocols.Redragon;
+using Mousy.Core.Protocols.Report8;
 using Mousy.Core.Protocols.Vaxee;
 using Mousy.Core.Protocols.WlMouse;
 
@@ -15,6 +21,12 @@ public static class MouseDrivers
         new RazerFamily(),
         new VaxeeFamily(),
         new LogitechFamily(),
+        new EndgameOp1Family(),
+        new GloriousSinowealthFamily(),
+        new NinjutsoFamily(),
+        new RedragonFamily(),
+        new FinalmouseFamily(),
+        new Report8Family(),
     ];
 
     public static IMouseDriver? Create(DetectedDevice device, IHidOpener opener, Func<TimeSpan, CancellationToken, Task> delay)

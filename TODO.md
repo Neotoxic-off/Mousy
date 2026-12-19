@@ -37,3 +37,8 @@ State on 2026-12-19: build, format and tests pass (162/162). No code change is h
 - Next families: report-8 flash (Pulsar, GravaStar, ATK, G-Wolves; reuses the report transport), Redragon, then Finalmouse, Endgame Gear OP1, Glorious, ASUS, Corsair, Ninjutso, Attack Shark; ZOWIE needs ids only. Left out for lack of a checked id: Viper V4 Pro, Viper Ultimate, DeathAdder Essential/Elite, Naga V3 Pro, G305 receiver, Superlight 2c, PRO X3 Superstrike (page 0xFF43).
 - WLMOUSE 1K receiver A882 still offers polling up to 8000 Hz: give it 1K limits (per-model limits now exist).
 - KB65HE (IDA, 2026-12-19): config interface MI_02 page 0xFF01, writes persist in SPI flash, 0x3E = system reset (blacklisted). Next: a read-only keyboard driver, then a USBPcap capture before any write.
+
+## Top 100 mice, second wave (2026-12-19)
+- Done, read-only: report-8 flash (Pulsar X2 CrazyLight, VXE Dragonfly R1 SE+, G-Wolves Hati-S Plus; 7 ids), Redragon M612/M908, Finalmouse UltralightX/Starlight X, Endgame Gear OP1 8K v2, Glorious Model O Eternal, Ninjutso Sora V2 receivers. Specs: docs/protocols/report8-flash.md, redragon.md, finalmouse.md, endgame-op1.md, glorious-sinowealth.md, ninjutso.md.
+- Left out (no confirmed id or not on a vendor-defined page): GravaStar 55/97, Pulsar 30/39/51/53/64/70/82, ASUS Harpe Ace 2, Attack Shark X3 (page 0x000B), Corsair Sabre V2 Pro, Ninjutso Sora V2 cable (page 0x00FF), ZOWIE (no protocol, no per-model ids).
+- Unverified on hardware: Pulsar may need the 0x01/0x03 session before reads; Finalmouse sends one wake request per field (shortcut); short feature commands padded to 520-1041 bytes on OP1/Glorious/Ninjutso.

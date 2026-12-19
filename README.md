@@ -29,6 +29,12 @@
 | Razer | 23 models of the top 100 (DeathAdder, Viper, Basilisk, ...) | Read-only until validated |
 | Logitech | HID++ 2.0 mice (PRO, Superlight, G502, G703, G903, G203) and Lightspeed receivers | Read-only until validated |
 | VAXEE | XE, AX, E1, NP-01, NP-01S and receivers | Read-only until validated |
+| Pulsar, VXE, G-Wolves | X2 CrazyLight, Dragonfly R1 SE+, Hati-S Plus and receivers | Read-only until validated |
+| Redragon | M612 Predator, M908 Impact | Read-only until validated |
+| Finalmouse | UltralightX, Starlight X | Read-only until validated |
+| Glorious | Model O Eternal | Read-only until validated |
+| Ninjutso | Sora V2 receivers | Read-only until validated |
+| Endgame Gear | OP1 8K v2 | Read-only until validated |
 | Endgame Gear | KB65HE keyboard | Detected; protocol not decoded yet |
 
 The full list, with a state for every feature, is on the app's **Supported devices** page. The protocol notes live in [docs/protocols](docs/protocols).
@@ -64,7 +70,7 @@ A model that speaks a protocol Mousy already knows is one row in the device cata
 
 ## Credits
 
-The WLMOUSE, Lamzu and VAXEE protocol knowledge comes from [OpenMouse](https://github.com/OpenMouse-Project/openmouse) (AGPL-3.0). The other protocol notes cite their sources in [docs/protocols](docs/protocols).
+Most protocol knowledge (WLMOUSE, Lamzu, VAXEE, Pulsar/VXE/G-Wolves, Redragon, Finalmouse, Glorious, Ninjutso, Endgame Gear OP1) comes from [OpenMouse](https://github.com/OpenMouse-Project/openmouse) (AGPL-3.0). The other protocol notes cite their sources in [docs/protocols](docs/protocols).
 
 Mousy is not affiliated with any of the brands it supports. Product names are trademarks of their owners.
 

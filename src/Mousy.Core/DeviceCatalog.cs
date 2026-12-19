@@ -105,6 +105,12 @@ public static partial class DeviceCatalog
         .. CompxMice,
         .. VaxeeMice,
         .. LogitechMice,
+        .. EndgameGearMice,
+        .. GloriousMice,
+        .. NinjutsoMice,
+        .. RedragonMice,
+        .. FinalmouseMice,
+        .. Report8Mice,
     ];
 
     // One row per USB vendor id in the catalog; a new brand is a new row.
@@ -117,6 +123,13 @@ public static partial class DeviceCatalog
         [LamzuVendorId] = "Lamzu",
         [VaxeeVendorId] = "VAXEE",
         [LogitechVendorId] = "Logitech",
+        [GloriousVendorId] = "Glorious",
+        [NinjutsoVendorId] = "Ninjutso",
+        [HoltekVendorId] = "Redragon",
+        [FinalmouseVendorId] = "Finalmouse",
+        [PulsarVendorId] = "Pulsar",
+        [VxeVendorId] = "VXE",
+        [GWolvesVendorId] = "G-Wolves",
     };
 
     /// <summary>The brand a vendor id sells under; every vendor in the catalog has one.</summary>
