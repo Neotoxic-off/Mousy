@@ -1,0 +1,14 @@
+CM_Get_Device_Interface_List_Size
+CM_Get_Device_Interface_List
+CreateFile
+GetCursorPos
+HidD_FlushQueue
+HidD_FreePreparsedData
+HidD_GetAttributes
+HidD_GetFeature
+HidD_GetHidGuid
+HidD_GetPreparsedData
+HidD_GetProductString
+HidD_SetFeature
+HidP_GetCaps
+GENERIC_ACCESS_RIGHTS

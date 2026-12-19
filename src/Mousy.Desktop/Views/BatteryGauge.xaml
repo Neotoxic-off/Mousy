@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="Mousy.Desktop.Views.BatteryGauge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <!-- Battery outline, level fill and terminal cap. -->
+        <Grid Width="30" Height="15" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
+            <Border
+                Margin="0,0,3,0"
+                CornerRadius="4"
+                BorderThickness="1.5"
+                BorderBrush="{StaticResource TextSecondaryBrush}"
+                Padding="2">
+                <Border x:Name="Fill" HorizontalAlignment="Left" CornerRadius="2" />
+            </Border>
+            <Border
+                Width="2.5"
+                Height="6"
+                HorizontalAlignment="Right"
+                CornerRadius="0,1.5,1.5,0"
+                Background="{StaticResource TextSecondaryBrush}" />
+        </Grid>
+        <TextBlock x:Name="Label" VerticalAlignment="Center" FontWeight="SemiBold" />
+        <FontIcon
+            x:Name="ChargingIcon"
+            Glyph="&#xE945;"
+            FontSize="12"
+            Foreground="{StaticResource GoodBrush}"
+            Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="Mousy.Desktop.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:Mousy.Desktop.Views"
+    xmlns:vm="using:Mousy.Desktop.ViewModels">
+
+    <UserControl.Resources>
+        <!-- One tile template per TileKind, keyed by its name; the tile's size comes from TileSpans. -->
+        <views:TileTemplateSelector x:Key="HomeTileSelector">
+            <views:TileTemplateSelector.Templates>
+                <ResourceDictionary>
+                    <!-- The mouse: kind and link, name, firmware, picture, then the active DPI and polling rate. A click opens its page. -->
+                    <DataTemplate x:Key="DevicePicture" x:DataType="vm:HomeBentoTile">
+                        <Button
+                            Style="{StaticResource TileButtonStyle}"
+                            Command="{x:Bind Group.Device.OpenCommand}"
+                            AutomationProperties.Name="{x:Bind Group.Device.AutomationName}">
+                            <Grid Padding="16" RowSpacing="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Style="{StaticResource SectionTitleStyle}">
+                                        <Run Text="{x:Bind Group.Device.KindLabel}" /><Run Text=" · " /><Run Text="{x:Bind Group.Connection}" />
+                                    </TextBlock>
+                                    <TextBlock Text="{x:Bind Group.Device.Name}" Style="{StaticResource HeroTitleStyle}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind Group.Firmware}" Style="{StaticResource CaptionStyle}" />
+                                    <TextBlock
+                                        Text="{x:Bind Group.Device.Problem}"
+                                        Style="{StaticResource CaptionStyle}"
+                                        Foreground="{StaticResource WarningBrush}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{x:Bind Group.Device.HasProblem}" />
+                                </StackPanel>
+                                <FontIcon
+                                    Grid.Row="1"
+                                    Glyph="{x:Bind Group.Device.Glyph}"
+                                    FontSize="72"
+                                    Foreground="{StaticResource TextMutedBrush}"
+                                    Visibility="{x:Bind Group.Device.HasNoPicture}" />
+                                <Image
+                                    Grid.Row="1"
+                                    MaxHeight="170"
+                                    Margin="0,4"
+                                    Visibility="{x:Bind Group.Device.HasPicture}"
+                                    AutomationProperties.AccessibilityView="Raw">
+                                    <Image.Source>
+                                        <BitmapImage UriSource="{x:Bind Group.Device.Picture}" DecodePixelHeight="340" />
+                                    </Image.Source>
+                                </Image>
+                                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="24">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{x:Bind Group.ActiveDpi}" FontSize="28" FontWeight="SemiBold" />
+                                        <TextBlock Text="DPI" Style="{StaticResource CaptionStyle}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{x:Bind Group.PollingRate}" FontSize="28" FontWeight="SemiBold" />
+                                        <TextBlock Text="Hz" Style="{StaticResource CaptionStyle}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+
+                    <DataTemplate x:Key="Battery" x:DataType="vm:HomeBentoTile">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Battery" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="{x:Bind Group.BatteryText}" FontSize="26" FontWeight="SemiBold" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <views:BatteryGauge ShowsLabel="False" Percent="{x:Bind Group.Device.BatteryPercent}" IsCharging="{x:Bind Group.Device.IsCharging}" />
+                                    <TextBlock Text="{x:Bind Group.BatteryState}" Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+
+                    <!-- The receiver opens its page; a mouse without one shows its connection instead. -->
+                    <DataTemplate x:Key="Receiver" x:DataType="vm:HomeBentoTile">
+                        <Grid>
+                            <Button
+                                Style="{StaticResource TileButtonStyle}"
+                                Command="{x:Bind Group.Receiver.OpenCommand}"
+                                AutomationProperties.Name="{x:Bind Group.Receiver.AutomationName}"
+                                Visibility="{x:Bind Group.HasReceiver}">
+                                <StackPanel Padding="16" Spacing="6">
+                                    <TextBlock Text="Receiver" Style="{StaticResource SectionTitleStyle}" />
+                                    <Image MaxHeight="44" HorizontalAlignment="Left" Visibility="{x:Bind Group.Receiver.HasPicture}" AutomationProperties.AccessibilityView="Raw">
+                                        <Image.Source>
+                                            <BitmapImage UriSource="{x:Bind Group.Receiver.Picture}" DecodePixelHeight="112" />
+                                        </Image.Source>
+                                    </Image>
+                                    <TextBlock Text="{x:Bind Group.Receiver.Summary}" Style="{StaticResource CardTitleStyle}" TextWrapping="Wrap" />
+                                    <TextBlock Text="Open ›" Style="{StaticResource CaptionStyle}" />
+                                </StackPanel>
+                            </Button>
+                            <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind Group.HasNoReceiver}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Connection" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="{x:Bind Group.Connection}" FontSize="26" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+
+                    <DataTemplate x:Key="QuickSettings" x:DataType="vm:HomeBentoTile">
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid>
+                                <TextBlock
+                                    Text="DPI and polling can be changed once this model is validated on real hardware."
+                                    Style="{StaticResource CaptionStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind Group.HasNoQuickSettings}" />
+                                <StackPanel Spacing="8" Visibility="{x:Bind Group.HasQuickSettings}">
+                                    <TextBlock Text="DPI stages" Style="{StaticResource SectionTitleStyle}" />
+                                    <ItemsRepeater ItemsSource="{x:Bind Group.QuickSettings.Dpi.Stages}">
+                                        <ItemsRepeater.Layout>
+                                            <UniformGridLayout MinItemWidth="52" MinItemHeight="34" MaximumRowsOrColumns="6" MinColumnSpacing="6" MinRowSpacing="6" ItemsStretch="Fill" />
+                                        </ItemsRepeater.Layout>
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:DpiStageViewModel">
+                                                <Button
+                                                    Style="{StaticResource TileButtonStyle}"
+                                                    HorizontalContentAlignment="Center"
+                                                    VerticalContentAlignment="Center"
+                                                    CornerRadius="{StaticResource PillRadius}"
+                                                    Background="{x:Bind views:Look.ChoiceFill(IsSelected), Mode=OneWay}"
+                                                    Command="{x:Bind SelectCommand}"
+                                                    AutomationProperties.Name="{x:Bind EditName}">
+                                                    <TextBlock Text="{x:Bind DpiText}" FontSize="14" FontWeight="SemiBold" Foreground="{x:Bind views:Look.ChoiceInk(IsSelected), Mode=OneWay}" />
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+                                    <TextBlock Text="Polling rate (Hz)" Style="{StaticResource SectionTitleStyle}" />
+                                    <ItemsRepeater ItemsSource="{x:Bind Group.QuickSettings.Polling.Choices}">
+                                        <ItemsRepeater.Layout>
+                                            <UniformGridLayout MinItemWidth="40" MinItemHeight="30" MaximumRowsOrColumns="8" MinColumnSpacing="6" MinRowSpacing="6" ItemsStretch="Fill" />
+                                        </ItemsRepeater.Layout>
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:ChoiceViewModel">
+                                                <Button
+                                                    Style="{StaticResource TileButtonStyle}"
+                                                    HorizontalContentAlignment="Center"
+                                                    VerticalContentAlignment="Center"
+                                                    CornerRadius="{StaticResource PillRadius}"
+                                                    Background="{x:Bind views:Look.ChoiceFill(IsSelected), Mode=OneWay}"
+                                                    Command="{x:Bind SelectCommand}"
+                                                    AutomationProperties.Name="{x:Bind Label}">
+                                                    <TextBlock Text="{x:Bind Label}" FontSize="14" FontWeight="SemiBold" Foreground="{x:Bind views:Look.ChoiceInk(IsSelected), Mode=OneWay}" />
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+
+                    <!-- A keyboard, a receiver on its own, or a mouse that could not be read: one full-width card. -->
+                    <DataTemplate x:Key="DeviceCard" x:DataType="vm:HomeBentoTile">
+                        <Button
+                            Style="{StaticResource TileButtonStyle}"
+                            Command="{x:Bind Group.Device.OpenCommand}"
+                            AutomationProperties.Name="{x:Bind Group.Device.AutomationName}">
+                            <Grid Padding="16" ColumnSpacing="20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon
+                                    Glyph="{x:Bind Group.Device.Glyph}"
+                                    FontSize="48"
+                                    Foreground="{StaticResource TextMutedBrush}"
+                                    Visibility="{x:Bind Group.Device.HasNoPicture}" />
+                                <Image MaxHeight="72" Visibility="{x:Bind Group.Device.HasPicture}" AutomationProperties.AccessibilityView="Raw">
+                                    <Image.Source>
+                                        <BitmapImage UriSource="{x:Bind Group.Device.Picture}" DecodePixelHeight="144" />
+                                    </Image.Source>
+                                </Image>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                                    <TextBlock Style="{StaticResource SectionTitleStyle}">
+                                        <Run Text="{x:Bind Group.Device.KindLabel}" /><Run Text=" · " /><Run Text="{x:Bind Group.Connection}" />
+                                    </TextBlock>
+                                    <TextBlock Text="{x:Bind Group.Device.Name}" Style="{StaticResource CardTitleStyle}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind Group.Device.Summary}" Style="{StaticResource CaptionStyle}" />
+                                    <TextBlock
+                                        Text="{x:Bind Group.Device.Problem}"
+                                        Style="{StaticResource CaptionStyle}"
+                                        Foreground="{StaticResource WarningBrush}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{x:Bind Group.Device.HasProblem}" />
+                                </StackPanel>
+                                <Border Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource ChipStyle}">
+                                    <TextBlock Text="{x:Bind Group.Device.Status}" Style="{StaticResource ChipTextStyle}" MaxWidth="220" TextWrapping="Wrap" />
+                                </Border>
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+                </ResourceDictionary>
+            </views:TileTemplateSelector.Templates>
+        </views:TileTemplateSelector>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="1280" Padding="24,8,24,24" Spacing="16">
+            <StackPanel Spacing="4">
+                <TextBlock Text="My devices" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="Click a DPI stage or a polling rate to send it; click a device to see all its settings." Style="{StaticResource CaptionStyle}" />
+            </StackPanel>
+
+            <TextBlock
+                Text="No mouse or keyboard detected."
+                Style="{StaticResource CaptionStyle}"
+                Visibility="{x:Bind ViewModel.Devices.IsEmpty, Mode=OneWay}" />
+
+            <!-- One bento group per device, packed by BentoLayout from each tile's kind. -->
+            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Devices.HomeTiles}">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="20" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HomeTileViewModel">
+                        <ItemsRepeater ItemsSource="{x:Bind Tiles}" ItemTemplate="{StaticResource HomeTileSelector}">
+                            <ItemsRepeater.Layout>
+                                <views:BentoLayout />
+                            </ItemsRepeater.Layout>
+                        </ItemsRepeater>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

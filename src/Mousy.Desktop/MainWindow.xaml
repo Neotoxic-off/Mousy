@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="Mousy.Desktop.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:Mousy.Desktop.Views"
+    xmlns:vm="using:Mousy.Desktop.ViewModels"
+    Title="Mousy">
+    <Grid Background="{StaticResource AppBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="AppTitleBar" Title="Mousy" Subtitle="Mice and keyboards">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <!-- No side menu: device pages open from the home tiles, "Devices" leads back. -->
+        <Grid Grid.Row="1" MaxWidth="1200" Padding="40,4,40,0">
+            <Button
+                Style="{StaticResource GhostButtonStyle}"
+                Command="{x:Bind ViewModel.GoHomeCommand}"
+                Visibility="{x:Bind ViewModel.CanGoHome, Mode=OneWay}"
+                AutomationProperties.Name="Back to devices"
+                ToolTipService.ToolTip="Back to devices (Alt+Left)">
+                <Button.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="Left" Modifiers="Menu" />
+                    <KeyboardAccelerator Key="Escape" />
+                </Button.KeyboardAccelerators>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE72B;" FontSize="14" />
+                    <TextBlock Text="Devices" />
+                </StackPanel>
+            </Button>
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="4">
+                <Button
+                    Style="{StaticResource GhostButtonStyle}"
+                    Command="{x:Bind ViewModel.ShowSupportedCommand}"
+                    AutomationProperties.Name="Supported devices"
+                    Visibility="{x:Bind ViewModel.CanShowSupported, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE8FD;" FontSize="14" />
+                        <TextBlock Text="Supported devices" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <ContentControl
+            Grid.Row="2"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            IsTabStop="False"
+            Content="{x:Bind ViewModel.SelectedPage, Mode=OneWay}">
+            <ContentControl.ContentTemplateSelector>
+                <views:PageTemplateSelector>
+                    <views:PageTemplateSelector.Home>
+                        <DataTemplate x:DataType="vm:HomePageViewModel">
+                            <views:HomePage ViewModel="{x:Bind}" />
+                        </DataTemplate>
+                    </views:PageTemplateSelector.Home>
+                    <views:PageTemplateSelector.Device>
+                        <DataTemplate x:DataType="vm:DevicePageViewModel">
+                            <views:DevicePage ViewModel="{x:Bind}" />
+                        </DataTemplate>
+                    </views:PageTemplateSelector.Device>
+                    <views:PageTemplateSelector.Receiver>
+                        <DataTemplate x:DataType="vm:ReceiverPageViewModel">
+                            <views:ReceiverPage ViewModel="{x:Bind}" />
+                        </DataTemplate>
+                    </views:PageTemplateSelector.Receiver>
+                    <views:PageTemplateSelector.Supported>
+                        <DataTemplate x:DataType="vm:SupportedDevicesPageViewModel">
+                            <views:SupportedDevicesPage ViewModel="{x:Bind}" />
+                        </DataTemplate>
+                    </views:PageTemplateSelector.Supported>
+                </views:PageTemplateSelector>
+            </ContentControl.ContentTemplateSelector>
+        </ContentControl>
+    </Grid>
+</Window>
