@@ -11,6 +11,8 @@ namespace Mousy.Desktop.ViewModels;
 /// </summary>
 internal sealed class HomeTileViewModel
 {
+    private const string Unreadable = "—";
+
     public HomeTileViewModel(DeviceGroup group, DeviceService devices, IMessenger messenger)
     {
         ArgumentNullException.ThrowIfNull(group);
@@ -35,8 +37,10 @@ internal sealed class HomeTileViewModel
             return;
         }
 
-        ActiveDpi = mouse.DpiStages[mouse.ActiveDpiStage].X.ToString(CultureInfo.InvariantCulture);
-        PollingRate = mouse.PollingRateHz.ToString(CultureInfo.InvariantCulture);
+        // A mouse whose DPI and polling are write-only (SteelSeries) reports no stage and 0 Hz.
+        bool hasDpi = mouse.DpiStages.Count > 0;
+        ActiveDpi = hasDpi ? mouse.DpiStages[mouse.ActiveDpiStage].X.ToString(CultureInfo.InvariantCulture) : Unreadable;
+        PollingRate = hasDpi ? mouse.PollingRateHz.ToString(CultureInfo.InvariantCulture) : Unreadable;
         BatteryText = mouse.Battery.Percent is { } percent ? string.Format(CultureInfo.InvariantCulture, "{0}%", percent) : "Unknown";
         BatteryState = mouse.Battery.IsCharging ? "Charging" : "On battery";
         if (snapshot.Device.Support == DeviceSupport.Supported)

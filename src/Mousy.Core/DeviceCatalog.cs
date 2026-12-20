@@ -75,7 +75,6 @@ public static partial class DeviceCatalog
 
         WlMouse(0xA866, "WLMOUSE Beast Miao", "8K receiver", BeastMiaoValidated),
         WlMouse(0xA867, "WLMOUSE Beast Miao", WiredConnection, BeastMiaoValidated),
-        WlMouse(0xA882, "WLMOUSE 1K receiver", "1K receiver, shared by every model but Huan, Huan M and Beast X V2"),
         WlMouse(0xA864, "WLMOUSE Huan", WiredConnection),
         WlMouse(0xA863, "WLMOUSE Huan", "8K receiver, shared with Huan M"),
         WlMouse(0xA859, "WLMOUSE Huan M", WiredConnection),
@@ -110,6 +109,10 @@ public static partial class DeviceCatalog
         .. NinjutsoMice,
         .. RedragonMice,
         .. FinalmouseMice,
+        .. KeychronMice,
+        .. AsusMice,
+        .. HyperXMice,
+        .. SteelSeriesMice,
         .. Report8Mice,
     ];
 
@@ -127,6 +130,10 @@ public static partial class DeviceCatalog
         [NinjutsoVendorId] = "Ninjutso",
         [HoltekVendorId] = "Redragon",
         [FinalmouseVendorId] = "Finalmouse",
+        [KeychronVendorId] = "Keychron",
+        [AsusVendorId] = "ASUS",
+        [HpVendorId] = "HyperX",
+        [SteelSeriesVendorId] = "SteelSeries",
         [PulsarVendorId] = "Pulsar",
         [VxeVendorId] = "VXE",
         [GWolvesVendorId] = "G-Wolves",
@@ -136,6 +143,13 @@ public static partial class DeviceCatalog
     public static string BrandOf(ushort vendorId) => Brands.TryGetValue(vendorId, out string? brand)
         ? brand
         : throw new ArgumentOutOfRangeException(nameof(vendorId), vendorId, "Vendor not in the catalog.");
+
+    /// <summary>The brand a catalog device sells under: its CompX row's on the ODM id several brands share, else its vendor's.</summary>
+    public static string BrandOf(KnownDevice device)
+    {
+        ArgumentNullException.ThrowIfNull(device);
+        return CompxBrandOf(device.VendorId, device.ProductId) ?? BrandOf(device.VendorId);
+    }
 
     public static KnownDevice? Find(ushort vendorId, ushort productId) =>
         All.FirstOrDefault(device => device.VendorId == vendorId && device.ProductId == productId);

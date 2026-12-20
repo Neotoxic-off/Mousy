@@ -54,7 +54,7 @@ internal sealed class CatalogEntryViewModel
     {
         KnownDevice best = links.OrderBy(link => link.Support).First();
         Name = best.Name;
-        Brand = DeviceCatalog.BrandOf(best.VendorId);
+        Brand = DeviceCatalog.BrandOf(best);
         Glyph = DeviceText.GlyphOf(best.Kind);
         Picture = DevicePictures.Of(best.Name);
         IsValidated = best.Support == DeviceSupport.Supported;

@@ -25,13 +25,18 @@
 |---|---|---|
 | WLMOUSE | Beast Miao (8K receiver, wired) | Read and write, validated on real hardware |
 | WLMOUSE | Other Beast models and receivers | Read-only until validated |
-| Lamzu | Maya, Maya X, Inca, Thorn, Atlantis Mini and receivers | Read-only until validated |
+| Lamzu | Maya, Maya X, Inca, Thorn, Atlantis Mini, Tachi, Paro Aurora, 54H20 and LM20 models and receivers | Read-only until validated |
+| CRDRAKO, Attack Shark, RAWM, Vancer | KO-ONE receiver, R5 Ultra, R6, R8, Leviathan V4 GT, Akitsu (CompX, like WLMOUSE) | Read-only until validated |
 | Razer | 23 models of the top 100 (DeathAdder, Viper, Basilisk, ...) | Read-only until validated |
 | Logitech | HID++ 2.0 mice (PRO, Superlight, G502, G703, G903, G203) and Lightspeed receivers | Read-only until validated |
 | VAXEE | XE, AX, E1, NP-01, NP-01S and receivers | Read-only until validated |
 | Pulsar, VXE, G-Wolves | X2 CrazyLight, Dragonfly R1 SE+, Hati-S Plus and receivers | Read-only until validated |
 | Redragon | M612 Predator, M908 Impact | Read-only until validated |
 | Finalmouse | UltralightX, Starlight X | Read-only until validated |
+| SteelSeries | Aerox 3/5/9 Wireless, Prime Wireless, Prime Mini Wireless, Rival 3, Rival 3 Wireless (battery or firmware; DPI and polling are write-only) | Read-only until validated |
+| Keychron | M, G, LM and BM mice on the cable (56 ids, Launcher "8k" protocol) | Read-only until validated |
+| ASUS | ROG Gladius, Harpe Ace, Chakram, Keris, Spatha X, Strix Impact/Carry, Pugio, Buzzard and TUF Gaming mice (35 ids; not the Omni receiver) | Read-only until validated |
+| HyperX | Pulsefire Haste 2 S, Pulsefire Haste 2 Wireless (cable and receiver) | Read-only until validated |
 | Glorious | Model O Eternal | Read-only until validated |
 | Ninjutso | Sora V2 receivers | Read-only until validated |
 | Endgame Gear | OP1 8K v2 | Read-only until validated |
@@ -70,7 +75,7 @@ A model that speaks a protocol Mousy already knows is one row in the device cata
 
 ## Credits
 
-Most protocol knowledge (WLMOUSE, Lamzu, VAXEE, Pulsar/VXE/G-Wolves, Redragon, Finalmouse, Glorious, Ninjutso, Endgame Gear OP1) comes from [OpenMouse](https://github.com/OpenMouse-Project/openmouse) (AGPL-3.0). The other protocol notes cite their sources in [docs/protocols](docs/protocols).
+Most protocol knowledge (WLMOUSE, Lamzu, VAXEE, Pulsar/VXE/G-Wolves, Redragon, Finalmouse, Glorious, Ninjutso, Endgame Gear OP1, ASUS, HyperX) comes from [OpenMouse](https://github.com/OpenMouse-Project/openmouse) (AGPL-3.0). The other protocol notes cite their sources in [docs/protocols](docs/protocols).
 
 Mousy is not affiliated with any of the brands it supports. Product names are trademarks of their owners.
 

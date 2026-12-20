@@ -98,7 +98,7 @@ internal static class WlMouseProtocol
     public static readonly byte[] ReadButtonActionTail = [0x00, 0xFF, 0x0A];
     public static readonly Command WriteButtonAction = new(MouseTarget, ButtonsPage, 0x00, 0x00);
 
-    // shortcut: every rate up to 8000 Hz is offered; 1K receivers (PID 0xA882) need a lower cap before they leave read-only.
+    // WLMOUSE's 8K links; a model with other limits has its row in DeviceCatalog.Compx.cs (the 1K receiver 0xA882 among them).
     public static readonly MouseLimits Limits = new(MinDpi: 50, MaxDpi: 30000, DpiStep: 50, [125, 250, 500, 1000, 2000, 4000, 8000]);
 
     private static readonly int[] OffOn = [0, 1];

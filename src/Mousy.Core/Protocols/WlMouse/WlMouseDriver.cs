@@ -184,6 +184,11 @@ public sealed class WlMouseDriver : IMouseDriver
 
     public async Task SetPollingRateAsync(int hertz, CancellationToken cancellationToken)
     {
+        if (!_limits.PollingRatesHz.Contains(hertz))
+        {
+            throw new ArgumentOutOfRangeException(nameof(hertz), hertz, $"This CompX link accepts only {string.Join(", ", _limits.PollingRatesHz)} Hz.");
+        }
+
         byte code = WlMouseProtocol.EncodePollingRate(hertz);
         byte profile = await ReadProfileAsync(cancellationToken).ConfigureAwait(false);
         if (await ReadPollingRateAsync(profile, cancellationToken).ConfigureAwait(false) == hertz)

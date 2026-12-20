@@ -168,7 +168,7 @@ Code table (`index.ts:5-8`). The write uses the first match, so 1000 Hz is sent 
 How the allowed rates are chosen (`hid.ts:381-392`):
 - Start from all rates (125..8000).
 - Remove the ones above the "max Hz", if a max is known.
-- The max is `WLMOUSE_MAX_POLLING_HZ[pid]`. Only `0xa882` (1K receiver) → 1000 is listed.
+- The max is `WLMOUSE_MAX_POLLING_HZ[pid]`. Only `0xa882` (1K receiver) → 1000 is listed (`src/drivers/vendors.ts:939-941`). Mousy holds it as the A882 row of `DeviceCatalog.Compx.cs` (125-1000 Hz): the UI offers only those rates and the driver rejects any other before sending.
 - Otherwise the driver takes `(\d+)K` from the USB product string, for example "8K" → 8000.
 - With no match there is no limit.
 - The code has **no wired vs wireless difference**: the same table and command apply to `0xA866` and `0xA867`.
@@ -382,4 +382,13 @@ Mousy's WLMOUSE driver also reads the Lamzu models of the top-100 list (`docs/pr
 - **Per-model limits** (`index.ts` lines 32-33, 185-236): wired and 1K receivers 125-1000 Hz, 8K receivers 500-8000 Hz, DPI 50 to 30000 in steps of 50 (`hid.ts` lines 87-89); the 54H20 Thorn V2 and the shared `0x002E` receiver go to 50000. Held in `DeviceCatalog.Compx.cs`.
 - **Vendor ids** (`index.ts` lines 31, 136-146): `0x373E` is the CompX ODM id shared with CRDRAKO and Attack Shark (CRDRAKO's wired KO-ONE puts the mouse on target `00`, so only listed Lamzu ids are added); `0x37B0` is Lamzu's own id. Bootloader ids `0x0002`, `0x0004`, `0x0008`, `0x000A` (`index.ts` lines 178-183) are never listed.
 - **Differs, not modelled.** Lamzu's sleep choices are 10, 30, 60, 300, 600 and 1800 s (`hid.ts` line 79), WLMOUSE's 30 s to 30 min and never. Read-only, so a 10 s value only shows outside the WLMOUSE choices.
-- **Left out.** Atlantis Mini 4K (`0x3554`, report-8 flash protocol, `src/lamzu/atlantis.ts`), and every Lamzu id outside the top 100.
+- **Left out.** Atlantis Mini 4K (`0x3554`, report-8 flash protocol, `src/lamzu/atlantis.ts`).
+
+### 7.1 Wave 3 (2026-12-20): every other CompX page/command model with a confirmed id
+
+Same source, same rules: read-only, macros Blocked, limits per row in `DeviceCatalog.Compx.cs`. Every id below is in `src/lamzu/index.ts`, the table the generic Lamzu driver accepts (`src/drivers/lamzu/hid.ts` lines 200-207); none was tested on hardware.
+
+- **Lamzu, `0x37B0`** (`index.ts` lines 185-236): Tachi `0005`/`000B`/`000C`, Paro Aurora `0007`/`000D`/`000E`, Tachi Lite `001C`/`001E`, Atlantis OG Champion `0025`/`0027`, Maya M (54H20) `002C`, DM198 (54H20) `0034`, DM198_OP (54H20) `0038`, Aurora 54H20 8K receiver `0036`, Maya X (54H20) `003A`/`003B`, Maya (54H20) `003C`, Atlantis Mini (54H20) `003E`/`003F` (receiver 125, 500-8000 Hz), Thorn V2 (54H20 3955) `0040`, Orcus `0042`, Maya X (LM20) `0044`, Mini (LM20) `0046`/`0054`, Aurora LM20 8K receiver `0048`, Maya (LM20) `0050`, Maya M (LM20) `0052`, Orcus V2 (LM20) `0056`, LX11 (LM20) `0058`, Inca V2 (LM20) `005A`. Rates as listed there; DPI to 50000 where `maxDpi: 50000`.
+- **Other brands on `0x373E`** (`index.ts` lines 63-135): CRDRAKO KO-ONE receiver `006B` (125-8000 Hz), Attack Shark R5 Ultra `0046`/`0047`, R6 `0021`/`0022`, R8 `003A`/`003B` (wired 125-1000, receiver 125-8000, DPI 42000), RAWM Leviathan V4 GT `0098`/`0099` (125-8000, DPI 45000), Vancer Akitsu Medium 3950 `0066`/`0067` and Akitsu 3395 `0009`/`000A` (wired 500-1000, receiver 500-8000, 3395 DPI 26000; hyper mode not listed, the Web HUB disables it, lines 55-59). OpenMouse's web app lists CRDRAKO KO-ONE, Attack Shark R5 Ultra/R6/R8 with these ids (`openmouse` commit `a569d0a`, `src/features/hardware-test/supported-devices-data.ts` lines 111, 123-124, 310). Attack Shark's own driver hands these ids to the Lamzu driver (`src/drivers/attackshark/hid.ts` lines 672-673).
+- **Brand.** Several brands share `0x373E`, so each row carries its brand and `DeviceCatalog.BrandOf(KnownDevice)` returns it; `BrandOf(vendorId)` stays the vendor default ("Lamzu").
+- **Left out.** CRDRAKO KO-ONE wired `006A`, LunaFury LUNA33 wired `0032` and TYPE33 wired `0054`: the mouse answers on target `00` (`mouseTarget: 0x00`, `index.ts` lines 78-99, used at `hid.ts` line 1096), Mousy's driver always sends `02`. LunaFury LUNA33 `0033` and TYPE33 `0084`: their DPI table, active stage and sleep use LunaFury codecs (`hid.ts` lines 306, 357-362, 585). Bootloader ids of `index.ts` lines 37-40 and 178-183. Scyrox and Zaopin (`0x3554`, report-8 flash, `src/scyrox/index.ts` lines 4-10). Attack Shark X3 (page `0x000B`, ids shared). GravaStar (no per-model id).

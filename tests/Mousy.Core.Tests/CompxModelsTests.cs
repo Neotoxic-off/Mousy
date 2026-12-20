@@ -3,7 +3,7 @@ using Mousy.Core.Protocols.WlMouse;
 
 namespace Mousy.Core.Tests;
 
-// Lamzu models on the WLMOUSE (CompX) protocol: OpenMouse src/lamzu/index.ts.
+// Lamzu and other ODM models on the WLMOUSE (CompX) protocol: OpenMouse src/lamzu/index.ts.
 public sealed class CompxModelsTests
 {
     private static readonly Func<TimeSpan, CancellationToken, Task> NoDelay = (_, _) => Task.CompletedTask;
@@ -13,7 +13,12 @@ public sealed class CompxModelsTests
     [InlineData(0x373E, 0x001E, "Lamzu Maya X", 30000, new[] { 500, 1000, 2000, 4000, 8000 })]
     [InlineData(0x37B0, 0x0010, "Lamzu Inca", 30000, new[] { 500, 1000, 2000, 4000, 8000 })]
     [InlineData(0x37B0, 0x0030, "Lamzu Thorn V2 (54H20)", 50000, new[] { 500, 1000, 2000, 4000, 8000 })]
-    public void CompxLimitsOf_LamzuModel_IsItsOpenMouseRatesAndDpiCeiling(int vendorId, int productId, string name, int maxDpi, int[] rates)
+    [InlineData(0x37B0, 0x003F, "Lamzu Atlantis Mini (54H20)", 30000, new[] { 125, 500, 1000, 2000, 4000, 8000 })]
+    [InlineData(0x373E, 0x006B, "CRDRAKO KO-ONE", 30000, new[] { 125, 250, 500, 1000, 2000, 4000, 8000 })]
+    [InlineData(0x373E, 0x0046, "Attack Shark R5 Ultra", 42000, new[] { 125, 250, 500, 1000 })]
+    [InlineData(0x373E, 0x0099, "RAWM Leviathan V4 GT", 45000, new[] { 125, 250, 500, 1000, 2000, 4000, 8000 })]
+    [InlineData(0x373E, 0x0009, "Vancer Akitsu 3395", 26000, new[] { 500, 1000 })]
+    public void CompxLimitsOf_CompxModel_IsItsOpenMouseRatesAndDpiCeiling(int vendorId, int productId, string name, int maxDpi, int[] rates)
     {
         MouseLimits? limits = DeviceCatalog.CompxLimitsOf((ushort)vendorId, (ushort)productId);
 
@@ -21,9 +26,31 @@ public sealed class CompxModelsTests
         limits.Should().Be(new MouseLimits(50, maxDpi, 50, rates));
     }
 
+    [Fact]
+    public void CompxLimitsOf_WlMouse1KReceiver_OffersOnlyUpTo1000Hz()
+    {
+        MouseLimits? limits = DeviceCatalog.CompxLimitsOf(0x36A7, 0xA882);
+
+        limits.Should().Be(new MouseLimits(50, 30000, 50, [125, 250, 500, 1000]));
+    }
+
+    [Fact]
+    public async Task SetPollingRateAsync_RateAboveTheModelCap_ThrowsAndSendsNothing()
+    {
+        using FakeHidTransport transport = new FakeHidTransport();
+        MouseLimits oneK = new MouseLimits(50, 30000, 50, [125, 250, 500, 1000]);
+        using WlMouseDriver driver = new WlMouseDriver(transport, WlMouseDriver.WritableFeatures, isWireless: true, NoDelay, oneK);
+
+        Func<Task> act = () => driver.SetPollingRateAsync(8000, TestContext.Current.CancellationToken);
+
+        await act.Should().ThrowExactlyAsync<ArgumentOutOfRangeException>();
+        transport.Sent.Should().BeEmpty();
+    }
+
     [Theory]
     [InlineData(0x36A7, 0xA866)]
     [InlineData(0x373E, 0x006A)]
+    [InlineData(0x373E, 0x0033)]
     [InlineData(0x37B0, 0x000A)]
     public void CompxLimitsOf_WlMouseOtherBrandOrBootloaderId_IsNull(int vendorId, int productId)
     {
@@ -31,9 +58,9 @@ public sealed class CompxModelsTests
     }
 
     [Fact]
-    public void Catalog_EveryLamzuModel_IsReadOnlyWithMacrosBlockedAndNoWlMouseOnlyFeature()
+    public void Catalog_EveryCompxOdmModel_IsReadOnlyWithMacrosBlockedAndNoWlMouseOnlyFeature()
     {
-        DeviceCatalog.All.Where(device => device.VendorId is 0x373E or 0x37B0).Should().HaveCount(24).And.AllSatisfy(device =>
+        DeviceCatalog.All.Where(device => device.VendorId is 0x373E or 0x37B0).Should().HaveCount(67).And.AllSatisfy(device =>
         {
             device.Support.Should().Be(DeviceSupport.ReadOnly);
             device.Features.Should().Contain(new FeatureSupport(DeviceFeature.Macros, FeatureState.Blocked));

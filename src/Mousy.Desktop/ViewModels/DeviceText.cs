@@ -109,6 +109,12 @@ internal static class DeviceText
 
     public static string MouseSummaryOf(MouseStatus mouse)
     {
+        // A mouse whose DPI and polling are write-only (SteelSeries) reports no stage.
+        if (mouse.DpiStages.Count == 0)
+        {
+            return BatteryOf(mouse.Battery);
+        }
+
         DpiStage stage = mouse.DpiStages[mouse.ActiveDpiStage];
         string dpi = stage.X == stage.Y
             ? string.Format(Invariant, "{0} DPI", stage.X)
@@ -118,6 +124,11 @@ internal static class DeviceText
 
     public static string SettingsSummaryOf(MouseStatus mouse)
     {
+        if (mouse.DpiStages.Count == 0)
+        {
+            return "DPI and polling not readable";
+        }
+
         DpiStage stage = mouse.DpiStages[mouse.ActiveDpiStage];
         return string.Format(Invariant, "{0} DPI · {1} Hz", stage.X, mouse.PollingRateHz);
     }

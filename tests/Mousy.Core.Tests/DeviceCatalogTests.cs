@@ -28,7 +28,19 @@ public sealed class DeviceCatalogTests
     [Fact]
     public void Catalog_EveryModelName_StartsWithItsBrand()
     {
-        DeviceCatalog.All.Should().OnlyContain(device => device.Name.StartsWith(DeviceCatalog.BrandOf(device.VendorId) + " ", StringComparison.Ordinal));
+        DeviceCatalog.All.Should().OnlyContain(device => device.Name.StartsWith(DeviceCatalog.BrandOf(device) + " ", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(0x373E, 0x001C, "Lamzu")]
+    [InlineData(0x373E, 0x006B, "CRDRAKO")]
+    [InlineData(0x373E, 0x0047, "Attack Shark")]
+    [InlineData(0x36A7, 0xA882, "WLMOUSE")]
+    public void BrandOf_DeviceOnTheSharedCompxOdmId_IsItsRowBrand(int vendorId, int productId, string brand)
+    {
+        KnownDevice device = DeviceCatalog.Find((ushort)vendorId, (ushort)productId) ?? throw new InvalidOperationException("Device missing.");
+
+        DeviceCatalog.BrandOf(device).Should().Be(brand);
     }
 
     [Fact]

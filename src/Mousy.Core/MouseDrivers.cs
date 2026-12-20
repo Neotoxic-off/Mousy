@@ -1,11 +1,15 @@
+using Mousy.Core.Protocols.Asus;
 using Mousy.Core.Protocols.EndgameGear;
 using Mousy.Core.Protocols.Finalmouse;
 using Mousy.Core.Protocols.Glorious;
+using Mousy.Core.Protocols.HyperX;
+using Mousy.Core.Protocols.Keychron;
 using Mousy.Core.Protocols.Logitech;
 using Mousy.Core.Protocols.Ninjutso;
 using Mousy.Core.Protocols.Razer;
 using Mousy.Core.Protocols.Redragon;
 using Mousy.Core.Protocols.Report8;
+using Mousy.Core.Protocols.SteelSeries;
 using Mousy.Core.Protocols.Vaxee;
 using Mousy.Core.Protocols.WlMouse;
 
@@ -26,6 +30,10 @@ public static class MouseDrivers
         new NinjutsoFamily(),
         new RedragonFamily(),
         new FinalmouseFamily(),
+        new KeychronFamily(),
+        new AsusFamily(),
+        new HyperXFamily(),
+        new SteelSeriesFamily(),
         new Report8Family(),
     ];
 
