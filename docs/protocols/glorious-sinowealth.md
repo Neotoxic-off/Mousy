@@ -20,6 +20,14 @@ Neither OM nor Mousy tested a Glorious SinoWealth mouse on hardware (OM marks th
 - Command: report 5, 6 bytes `05 <command> <argument> 00 00 00` (LRB `SINOWEALTH_CMD_SIZE`, lines 33, 65). Short answers come back on report 5; the settings block on report 4 (LRB `sinowealth_query_read`, lines 921-955; OM `requestConfig`).
 - Timing: send, wait 60 ms, read; 3 attempts, 150 ms apart (OM `sinowealth-hid.ts` lines 45-47).
 
+### 2.1 Waiting for proof
+
+User rule (2026-12-20): an id enters Mousy's catalog only with a hardware test record or a capture for that id. OM marks the Eternal `verified: false` (`index.ts` line 64) and has no capture of it; a libratbag `.device` file alone is not proof. The catalog lists no Glorious SinoWealth mouse; the driver and its tests stay.
+
+| PID | Name | Id source |
+|---|---|---|
+| `0xA000` | Model O Eternal (wired) | LRB `glorious-model-o-eternal.device`; OM `index.ts` line 64 |
+
 ## 3. Commands Mousy reads
 
 | Cmd | Name | Reply | Mousy | Source |
@@ -37,7 +45,7 @@ Every command with a non-zero argument, and every report other than 5. In partic
 - Settings write: the block on report 4 (or 6) with byte 3 = block size − 8 (LRB lines 410-412, 1955; OM `gloriousSinowealthEncodeConfigWrite`). It rewrites the stored profile.
 - `1A` with an argument: debounce write (LRB lines 1082-1110).
 - `02` with an argument: switch the active profile (LRB lines 1016-1030).
-- `30` macros (writes flash, LRB line 51): Macros is **Blocked** in the catalog.
+- `30` macros (writes flash, LRB line 51): Macros is **Blocked** when a model enters the catalog.
 - `75` DFU (LRB line 59): bootloader. Blacklisted for good.
 - Reads with no use yet: `02` active profile, `12`/`22`/`32` button tables, `21`/`31` profiles 2 and 3, `1B` angle snapping and lift-off on "long" firmwares (LRB lines 40-55).
 

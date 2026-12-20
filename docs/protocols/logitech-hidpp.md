@@ -394,6 +394,22 @@ USB PID = cable / direct interface. Wireless PID = the ID the receiver reports (
 | G900 | `C081` | `4053` | LR `logitech-g900.device:4` |
 | MX518 Legendary | `C08E` | — | OM `logitech/index.ts:84`; SO `descriptors.py:421` |
 
+### 7.1 Waiting for proof
+
+User rule (2026-12-20): an id enters Mousy's catalog only with a hardware test record or a capture for that id. In the catalog, with their proof: `C0A8` (SO dump `PRO X 2 Superstrike 40BD.txt`, transport `usbid C0A8`), `C09B` and receiver `C54D` (SO dump `PRO X 2 40A9.text` lines 5, 22), `C094` (SO dump `PRO X Wireless 4093.txt`, model `4093C0940000`), receiver `C547` (SO dump `Lightspeed Receiver C547.txt`), `C088` (SO dump `G Pro Wireless Gaming Mouse 4079.txt`, model `4079C0880000`), receiver `C539` (SO dump `Lightspeed Receiver C539.txt`), `C087` (OM `docs/logitech-testing.md:123-131`, write probe passed on the cable unit, identity `C087`), `C091` (SO dump `G903 … 4087.txt`, model `4087C0910000`), `C08B` (SO dump `G502 SE Hero Gaming Mouse C08B.txt`). OpenMouse app's `supported` status (`supported-devices-data.ts`) is not counted: it is not defined as a hardware test.
+
+| USB PID | Name | Id source |
+|---|---|---|
+| `C0A0` | PRO X Superlight 2 DEX | OM `logitech/index.ts:96` |
+| `C09A` | G PRO 2 LIGHTSPEED | K `hid-logitech-hidpp.c:4911-4912`; OM `logitech/index.ts:99, 119` |
+| `C543` | G PRO 2 LIGHTSPEED receiver | OM `docs/logitech-testing.md:12` (identifier list, no test) |
+| `C090` | G703 Hero | LR `logitech-g703-hero.device:3` |
+| `C086` | G903 | LR `logitech-g903.device:3` |
+| `C098` | G502 X Lightspeed | LR `logitech-g502-x-wireless.device:3` |
+| `C084` | G203 Prodigy | LR `logitech-g102-g203.device:4`; OM `logitech/index.ts:60-63` |
+| `C092` | G203 Lightsync (shared with G102 Lightsync) | LR `logitech-g102-g203.device:4`; SO `descriptors.py:424` |
+| `C09D` | G203 | LR `logitech-g102-g203.device:4`; OM `logitech/index.ts:60-63` |
+
 ## 8. Windows I/O and transport changes
 
 Today Mousy only does 65-byte feature reports (`IHidTransport.SetFeatureAsync`/`GetFeatureAsync`, `src/Mousy.Core/Hid.cs:4-9`; `src/Mousy.Desktop/Hid/HidTransport.cs:50-73`). HID++ needs input and output reports.

@@ -242,6 +242,7 @@ public sealed class AsusTests
     [Theory]
     [InlineData(0x1ACE, 0xFF01, 65)]
     [InlineData(0x1B65, 0xFF01, 65)]
+    [InlineData(0x1898, 0xFF01, 65)]
     [InlineData(0x1845, 0x0001, 65)]
     [InlineData(0x1845, 0xFF01, 64)]
     public void Create_UnlistedIdOrNoConfigCollection_IsNull(int productId, int usagePage, int reportLength)
@@ -257,7 +258,7 @@ public sealed class AsusTests
     [Fact]
     public void Catalog_EveryAsusId_IsReadOnly()
     {
-        DeviceCatalog.All.Where(device => device.VendorId == 0x0B05).Should().HaveCount(35).And.AllSatisfy(device =>
+        DeviceCatalog.All.Where(device => device.VendorId == 0x0B05).Should().HaveCount(2).And.AllSatisfy(device =>
             device.Features.Should().OnlyContain(feature => feature.State == FeatureState.NotValidated));
     }
 

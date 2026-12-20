@@ -65,7 +65,8 @@ public static partial class DeviceCatalog
 
     /// <summary>
     /// Ids: KB65HE from kb65he-linux (README line 39; 5035/5036 are the 8k model, another firmware, left out).
-    /// WLMOUSE from gm.wlmouse.gg/Config/env-models.json (every entry IsNewProtocol 1) and OpenMouse vendors.ts lines 911-936.
+    /// WLMOUSE: only the Beast Miao, validated by the user on hardware; the other WLMOUSE ids wait for proof in
+    /// docs/protocols/wlmouse.md section 8.
     /// Left out: Beast X 4K (report 4 with CRC-16, another protocol) and other brands on the same framing (other command sets).
     /// </summary>
     public static IReadOnlyList<KnownDevice> All { get; } =
@@ -75,31 +76,6 @@ public static partial class DeviceCatalog
 
         WlMouse(0xA866, "WLMOUSE Beast Miao", "8K receiver", BeastMiaoValidated),
         WlMouse(0xA867, "WLMOUSE Beast Miao", WiredConnection, BeastMiaoValidated),
-        WlMouse(0xA864, "WLMOUSE Huan", WiredConnection),
-        WlMouse(0xA863, "WLMOUSE Huan", "8K receiver, shared with Huan M"),
-        WlMouse(0xA859, "WLMOUSE Huan M", WiredConnection),
-        WlMouse(0xA873, "WLMOUSE Strider", WiredConnection),
-        WlMouse(0xA872, "WLMOUSE Strider", "8K receiver"),
-        WlMouse(0xA875, "WLMOUSE Ying", WiredConnection),
-        WlMouse(0xA874, "WLMOUSE Ying", "8K receiver"),
-        WlMouse(0xA879, "WLMOUSE Sword X", WiredConnection),
-        WlMouse(0xA878, "WLMOUSE Sword X", "8K receiver"),
-        WlMouse(0xA886, "WLMOUSE Beast Mini", WiredConnection),
-        WlMouse(0xA885, "WLMOUSE Beast Mini", "8K receiver"),
-        WlMouse(0xA869, "WLMOUSE Beast Mini Pro", WiredConnection),
-        WlMouse(0xA868, "WLMOUSE Beast Mini Pro", "8K receiver"),
-        WlMouse(0xA881, "WLMOUSE Beast Max", WiredConnection),
-        WlMouse(0xA880, "WLMOUSE Beast Max", "8K receiver"),
-        WlMouse(0xA884, "WLMOUSE Beast X", WiredConnection),
-        WlMouse(0xA883, "WLMOUSE Beast X", "8K receiver"),
-        WlMouse(0xA871, "WLMOUSE Beast X Pro", WiredConnection),
-        WlMouse(0xA870, "WLMOUSE Beast X Pro", "8K receiver"),
-        WlMouse(0xA861, "WLMOUSE Beast G", WiredConnection),
-        WlMouse(0xA860, "WLMOUSE Beast G", "8K receiver"),
-
-        // OpenMouse handles an extended status block on this model (src/wlmouse/beast-x-v2.ts): reads may report a problem.
-        WlMouse(0xA857, "WLMOUSE Beast X V2", WiredConnection),
-        WlMouse(0xA856, "WLMOUSE Beast X V2", "8K receiver"),
         .. RazerMice,
         .. CompxMice,
         .. VaxeeMice,

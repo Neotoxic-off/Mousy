@@ -62,3 +62,15 @@ State on 2026-12-19: build, format and tests pass (162/162). No code change is h
 - Done, read-only: 35 ASUS ROG/TUF ids (OpenMouse table, then libratbag .device files) on page 0xFF01 report 0: DPI stages, polling, debounce, angle snapping, active stage, battery and sleep where OpenMouse confirms them, firmware on the Harpe Ace Mini. 4 HyperX ids (Pulsefire Haste 2 S and Haste 2 Wireless, NGENUITY 3.x numbered reports): DPI stages, polling, battery, mouse firmware. Specs: docs/protocols/asus.md, docs/protocols/hyperx.md.
 - Left out: ASUS Omni receiver 0x1ACE and Strix Impact III Wireless 0x1AD7 (report 3 behind the receiver), Harpe Ace 2 (no id); HyperX first Pulsefire Haste (no polling read) and every other HyperX model (no id).
 - Not verified: no ASUS or HyperX mouse tested; libratbag-only ASUS rows take their DPI unit from libratbag quirks, which disagree with OpenMouse on the Gladius II; ASUS rates above 1000 Hz (polling booster) not read.
+
+## Proof audit: SteelSeries, ASUS, HyperX (2026-12-20)
+- Done: catalog keeps only models with a hardware record in OpenMouse mouse-protocol (`verified: true`). SteelSeries 2 ids (Aerox 3 Wireless 183A/1838), ASUS 2 ids (Gladius II 1845, Harpe Ace Mini 1B63), HyperX 4 ids (all kept). Moved to "waiting for proof" in docs/protocols/steelseries.md (20 ids) and asus.md (33 ids).
+- Not proof: rivalcfg device profiles (its tests check bytes, not mice), OpenMouse app "supported" (never defined as a hardware test), libratbag .device files.
+
+## Proof audit: Razer, Logitech, VAXEE, Endgame Gear OP1, Glorious, Ninjutso, Redragon, Finalmouse (2026-12-20)
+- Done: catalog keeps only ids with a hardware record (OpenMouse `verified: true`, a capture, an OpenMouse hardware test, a Solaar dump). Razer 10 of 31, Logitech 10 of 19, VAXEE 2 of 13 (E1 1010, receiver 2001), Redragon 2 of 2. Endgame Gear OP1, Glorious, Ninjutso and Finalmouse are now empty (drivers and codec tests kept). Moved ids: "Waiting for proof" in razer.md 7.1, logitech-hidpp.md 7.1, vaxee.md 5.1, endgame-op1.md 2.1, glorious-sinowealth.md 2.1, ninjutso.md 5.1, finalmouse.md 5.1.
+- Not proof: openrazer's README device list (no per-model test record), OpenMouse app "supported", libratbag .device files.
+
+## Proof audit: CompX and Report-8 (2026-12-20)
+- Done: WLMOUSE 2 of 26 (Beast Miao A866/A867, user-validated), Lamzu 3 of 54 (Inca 0009/0010, Aurora 8K receiver 0001), Attack Shark 2 of 6 (R5 Ultra), Vancer 2 of 4 (Akitsu Medium 3950), VXE 2 of 2 (R1 SE+ F58F/F58E), G-Wolves 1 of 3 (8K receiver 3854). CRDRAKO, RAWM and Pulsar are now empty (codecs, limits code and tests kept). Moved ids: "Waiting for proof" in wlmouse.md 8.2 and report8-flash.md 6.1.
+- Not proof: WLMOUSE Hub and Lamzu Aurora model tables, OpenMouse app "supported", linux-hardware.org product strings.

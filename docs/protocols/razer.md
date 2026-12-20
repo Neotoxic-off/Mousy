@@ -247,6 +247,29 @@ openrazer sources: PIDs `razermouse_driver.h:61-129`; T and commands `razermouse
 
 More PIDs (Chroma-era mice, Viper Ultimate, Basilisk V2, Naga Pro, Pro Click, Viper V4 Pro, Mouse Dock Pro …) are in openrazer `razermouse_driver.h` and OpenMouse `devices.ts:224-266` (transaction-id lists for 107 products). Add them as data, from the same sources.
 
+### 7.1 Waiting for proof
+
+User rule (2026-12-20): an id enters Mousy's catalog only with a hardware test record or a capture for that id. In the catalog: `0x00B6` / `0x00B7` (OM `devices.ts:697, 710`; capture `captures/razer-deathadder-v3-pro`), `0x00A5` / `0x00A6` / `0x00C0` / `0x00C1` (`devices.ts:451-465`, presets `verified: true` at lines 425 and 439), `0x00B8` (`devices.ts:604`; capture `captures/razer-viper-v3-hyperspeed`), `0x00B4` (`devices.ts:693`), `0x008A` and `0x00A3` (OM `docs/razer-testing.md:943-953` and `987-992`, "verified on hardware", own drivers). openrazer is not counted as proof: its README (lines 44-48) lists supported devices, with no per-model hardware test record.
+
+The rows below stay out of the catalog until a capture or a hardware report covers them. Their codec facts are in the table above.
+
+| PID | Name | Id source |
+|---|---|---|
+| `0x0084` | DeathAdder V2 | openrazer `mouse.py:1207`; OM `devices.ts:521` (OM `razer-testing.md:725`: not yet hardware-tested) |
+| `0x007C` / `0x007D` | DeathAdder V2 Pro (wired / receiver) | openrazer `mouse.py:1230-1254`; OM `devices.ts:581-582` |
+| `0x00B2` | DeathAdder V3 | openrazer `mouse.py:1632`; OM `devices.ts:539` |
+| `0x00C2` / `0x00C3` | DeathAdder V3 Pro, alt. SKU (wired / receiver) | openrazer `mouse.py:1675-1682`; OM `devices.ts:731-732` |
+| `0x00C4` / `0x00C5` | DeathAdder V3 HyperSpeed (wired / receiver) | openrazer `mouse.py:2116-2134`; OM `devices.ts:733-734` |
+| `0x00BE` / `0x00BF` | DeathAdder V4 Pro (wired / receiver) | openrazer `mouse.py:2032-2050`; OM `devices.ts:723-724` |
+| `0x009E` / `0x009F` | Viper Mini Signature Edition (wired / receiver) | openrazer `mouse.py:1416-1435`; OM `devices.ts:583-584` |
+| `0x0099` | Basilisk V3 | openrazer `mouse.py:1173`; OM `devices.ts:566` (OM `razer-testing.md:1069-1071`: not verified) |
+| `0x00CB` | Basilisk V3 35K | openrazer `mouse.py:1818`; OM `devices.ts:567` |
+| `0x00AA` / `0x00AB` | Basilisk V3 Pro (wired / receiver) | openrazer `mouse.py:1691-1727`; OM `devices.ts:682-683` |
+| `0x00CC` / `0x00CD` | Basilisk V3 Pro 35K (wired / receiver) | openrazer `mouse.py:1735-1771`; OM `devices.ts:737-738` |
+| `0x00B9` | Basilisk V3 X HyperSpeed | openrazer `mouse.py:1980`; OM `devices.ts:711` |
+| `0x0094` | Orochi V2 (receiver) | openrazer `mouse.py:1300-1319`; OM `devices.ts:571` |
+| `0x00E0` | Orochi V2 (2026) (receiver) | openrazer `mouse.py:1326`; OM `devices.ts:572` |
+
 ## 8. DANGER — write commands to block
 
 No source documents a firmware-update, bootloader, DFU, flash-erase or factory-reset command for Razer mice. Razer's updater is closed. So **block by allowlist**: send only the 11 reads of section 6. Everything below is a known write; all are blocked in the read-only driver.

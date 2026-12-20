@@ -9,29 +9,17 @@ public sealed class CompxModelsTests
     private static readonly Func<TimeSpan, CancellationToken, Task> NoDelay = (_, _) => Task.CompletedTask;
 
     [Theory]
-    [InlineData(0x373E, 0x001C, "Lamzu Maya X", 30000, new[] { 125, 250, 500, 1000 })]
-    [InlineData(0x373E, 0x001E, "Lamzu Maya X", 30000, new[] { 500, 1000, 2000, 4000, 8000 })]
+    [InlineData(0x37B0, 0x0009, "Lamzu Inca", 30000, new[] { 125, 250, 500, 1000 })]
     [InlineData(0x37B0, 0x0010, "Lamzu Inca", 30000, new[] { 500, 1000, 2000, 4000, 8000 })]
-    [InlineData(0x37B0, 0x0030, "Lamzu Thorn V2 (54H20)", 50000, new[] { 500, 1000, 2000, 4000, 8000 })]
-    [InlineData(0x37B0, 0x003F, "Lamzu Atlantis Mini (54H20)", 30000, new[] { 125, 500, 1000, 2000, 4000, 8000 })]
-    [InlineData(0x373E, 0x006B, "CRDRAKO KO-ONE", 30000, new[] { 125, 250, 500, 1000, 2000, 4000, 8000 })]
     [InlineData(0x373E, 0x0046, "Attack Shark R5 Ultra", 42000, new[] { 125, 250, 500, 1000 })]
-    [InlineData(0x373E, 0x0099, "RAWM Leviathan V4 GT", 45000, new[] { 125, 250, 500, 1000, 2000, 4000, 8000 })]
-    [InlineData(0x373E, 0x0009, "Vancer Akitsu 3395", 26000, new[] { 500, 1000 })]
+    [InlineData(0x373E, 0x0047, "Attack Shark R5 Ultra", 42000, new[] { 125, 250, 500, 1000, 2000, 4000, 8000 })]
+    [InlineData(0x373E, 0x0066, "Vancer Akitsu Medium 3950", 30000, new[] { 500, 1000 })]
     public void CompxLimitsOf_CompxModel_IsItsOpenMouseRatesAndDpiCeiling(int vendorId, int productId, string name, int maxDpi, int[] rates)
     {
         MouseLimits? limits = DeviceCatalog.CompxLimitsOf((ushort)vendorId, (ushort)productId);
 
         DeviceCatalog.Find((ushort)vendorId, (ushort)productId)?.Name.Should().Be(name);
         limits.Should().Be(new MouseLimits(50, maxDpi, 50, rates));
-    }
-
-    [Fact]
-    public void CompxLimitsOf_WlMouse1KReceiver_OffersOnlyUpTo1000Hz()
-    {
-        MouseLimits? limits = DeviceCatalog.CompxLimitsOf(0x36A7, 0xA882);
-
-        limits.Should().Be(new MouseLimits(50, 30000, 50, [125, 250, 500, 1000]));
     }
 
     [Fact]
@@ -57,10 +45,26 @@ public sealed class CompxModelsTests
         DeviceCatalog.CompxLimitsOf((ushort)vendorId, (ushort)productId).Should().BeNull();
     }
 
+    // Ids waiting for hardware proof (docs/protocols/wlmouse.md section 8) are not claimed.
+    [Theory]
+    [InlineData(0x36A7, 0xA882)] // WLMOUSE 1K receiver
+    [InlineData(0x36A7, 0xA864)] // WLMOUSE Huan
+    [InlineData(0x36A7, 0xA883)] // WLMOUSE Beast X 8K receiver
+    [InlineData(0x373E, 0x001C)] // Lamzu Maya X
+    [InlineData(0x373E, 0x006B)] // CRDRAKO KO-ONE receiver
+    [InlineData(0x37B0, 0x000F)] // Inca 1K receiver, vendor table only
+    [InlineData(0x37B0, 0x0030)] // Thorn V2 (54H20)
+    [InlineData(0x373E, 0x0009)] // Vancer Akitsu 3395
+    public void Find_IdWaitingForProof_IsNullWithNoLimits(int vendorId, int productId)
+    {
+        DeviceCatalog.Find((ushort)vendorId, (ushort)productId).Should().BeNull();
+        DeviceCatalog.CompxLimitsOf((ushort)vendorId, (ushort)productId).Should().BeNull();
+    }
+
     [Fact]
     public void Catalog_EveryCompxOdmModel_IsReadOnlyWithMacrosBlockedAndNoWlMouseOnlyFeature()
     {
-        DeviceCatalog.All.Where(device => device.VendorId is 0x373E or 0x37B0).Should().HaveCount(67).And.AllSatisfy(device =>
+        DeviceCatalog.All.Where(device => device.VendorId is 0x373E or 0x37B0).Should().HaveCount(7).And.AllSatisfy(device =>
         {
             device.Support.Should().Be(DeviceSupport.ReadOnly);
             device.Features.Should().Contain(new FeatureSupport(DeviceFeature.Macros, FeatureState.Blocked));
@@ -74,14 +78,14 @@ public sealed class CompxModelsTests
     {
         using FakeHidTransport transport = new FakeHidTransport();
         transport.Reply(LamzuReplies);
-        MouseLimits limits = DeviceCatalog.CompxLimitsOf(0x37B0, 0x0030) ?? throw new InvalidOperationException("Thorn V2 limits missing.");
-        HashSet<DeviceFeature> listed = [.. (DeviceCatalog.Find(0x37B0, 0x0030)?.Features ?? []).Select(feature => feature.Feature)];
+        MouseLimits limits = DeviceCatalog.CompxLimitsOf(0x373E, 0x0046) ?? throw new InvalidOperationException("R5 Ultra limits missing.");
+        HashSet<DeviceFeature> listed = [.. (DeviceCatalog.Find(0x373E, 0x0046)?.Features ?? []).Select(feature => feature.Feature)];
         using WlMouseDriver driver = new WlMouseDriver(transport, new HashSet<DeviceFeature>(), isWireless: false, NoDelay, limits, listed);
 
         MouseStatus? status = await driver.ReadStatusAsync(TestContext.Current.CancellationToken);
 
         status.Should().NotBeNull();
-        status!.Limits.MaxDpi.Should().Be(50000);
+        status!.Limits.MaxDpi.Should().Be(42000);
         status.Settings.Select(setting => setting.Feature).Should().Equal(
             DeviceFeature.LiftOffDistance, DeviceFeature.Debounce, DeviceFeature.MotionSync, DeviceFeature.RippleControl, DeviceFeature.HyperMode, DeviceFeature.SleepTimeout);
         status.Profiles.Should().BeNull();

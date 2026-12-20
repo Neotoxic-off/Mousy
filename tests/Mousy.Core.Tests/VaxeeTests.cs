@@ -237,7 +237,7 @@ public sealed class VaxeeTests
     [Fact]
     public void Catalog_EveryVaxeeId_IsReadOnly()
     {
-        DeviceCatalog.All.Where(device => device.VendorId == 0x3057).Should().HaveCount(13).And.AllSatisfy(device =>
+        DeviceCatalog.All.Where(device => device.VendorId == 0x3057).Should().HaveCount(2).And.AllSatisfy(device =>
             device.Features.Should().OnlyContain(feature => feature.State == FeatureState.NotValidated));
     }
 

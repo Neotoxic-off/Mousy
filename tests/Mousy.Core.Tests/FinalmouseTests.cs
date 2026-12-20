@@ -237,10 +237,9 @@ public sealed class FinalmouseTests
     }
 
     [Fact]
-    public void Catalog_EveryFinalmouseId_IsReadOnly()
+    public void Catalog_FinalmouseWithoutHardwareProof_ListsNoId()
     {
-        DeviceCatalog.All.Where(device => device.VendorId == 0x361D).Should().HaveCount(5).And.AllSatisfy(device =>
-            device.Features.Should().OnlyContain(feature => feature.State == FeatureState.NotValidated));
+        DeviceCatalog.All.Where(device => device.VendorId == 0x361D).Should().BeEmpty();
     }
 
     private static DetectedDevice Detected(ushort productId, ushort usagePage) =>

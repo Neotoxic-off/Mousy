@@ -86,14 +86,24 @@ Every one of these is `Forbidden` in `Report8CommandPolicy`, as is any command n
 
 ## 6. Ids and limits
 
-| Model | USB id | Link | DPI format | Limits | Source |
+Only models with hardware proof are in the catalog (user rule, 2026-12-20: a hardware test record or a USB capture of that
+model; a vendor table or a bare id is not proof).
+
+| Model | USB id | Link | DPI format | Limits | Source | Proof |
+|---|---|---|---|---|---|---|
+| VXE Dragonfly R1 SE+ | `3554:F58F` | cable | PAW3395SE | 200-18,000 DPI, 250-1,000 Hz | OM `drivers/atk/hid.ts` lines 88-89, `ATK_SENSORS`, `ATK_VXE_R1_POLLING_RATES` | OM `drivers/atk/products.ts:89` (`"2,32"` R1 SE+, `verified: true`), `hid.ts:2278-2281` (verified wired transport) |
+| VXE Dragonfly R1 SE+ | `3554:F58E` | receiver | PAW3395SE | same | same | OM `docs/atk-testing.md:342-352` (hardware probes on report `0x08`, page `0xFF02`) |
+| G-Wolves 8K receiver | `33E4:3854` | receiver shared by the XVI:0 models | fifty-step | 50-26,000 DPI, 125-8,000 Hz | OM `drivers/gwolves/products.ts` line 64 | same line, `verified: true` |
+
+### 6.1 Waiting for proof
+
+| Model | USB id | Link | DPI format | Limits | Where the id came from |
 |---|---|---|---|---|---|
-| Pulsar X2 CrazyLight | `3710:3414` | cable | ten-step | 10-32,000 DPI, 125-8,000 Hz | LH; OM `pulsarDpiOptions`, `PULSAR_POLLING_RATES` |
-| Pulsar X2 CrazyLight | `3710:5406` | 8K receiver ("8Kdx Dongle") | ten-step | same | LH; OM `pulsar-hid.ts` line 180 |
-| VXE Dragonfly R1 SE+ | `3554:F58F` | cable | PAW3395SE | 200-18,000 DPI, 250-1,000 Hz | OM `drivers/atk/hid.ts` lines 88-89, `ATK_SENSORS`, `ATK_VXE_R1_POLLING_RATES` |
-| VXE Dragonfly R1 SE+ | `3554:F58E` | receiver | PAW3395SE | same | same |
-| G-Wolves Hati-S Plus | `33E4:5418`, `33E4:5419` | cable | fifty-step | 50-26,000 DPI, 125-8,000 Hz | OM `drivers/gwolves/products.ts` lines 77, 81; `hid.ts` `getDpiOptions` |
-| G-Wolves 8K receiver | `33E4:3854` | receiver shared by the XVI:0 models | fifty-step | same | OM `drivers/gwolves/products.ts` line 64 |
+| Pulsar X2 CrazyLight | `3710:3414` | cable | ten-step | 10-32,000 DPI, 125-8,000 Hz | LH product string only; OM tests map `3414` to other models by CID/MID (`pulsar-hid.test.ts:92`) |
+| Pulsar X2 CrazyLight | `3710:5406` | 8K receiver ("8Kdx Dongle") | ten-step | same | LH; OM `pulsar-hid.ts` line 180 (name only) |
+| G-Wolves Hati-S Plus | `33E4:5418`, `33E4:5419` | cable | fifty-step | 50-26,000 DPI, 125-8,000 Hz | OM `drivers/gwolves/products.ts` lines 77, 81 (`verified: false`) |
+
+With both Pulsar rows out, no Pulsar is in the catalog: the ten-step DPI format and its tests stay for the day one is proven.
 
 Every feature is `NotValidated`; macros are `Blocked` (flash writes). The family matches by catalog USB id, not by vendor:
 `3554` is CompX's id, shared with brands on other protocols.

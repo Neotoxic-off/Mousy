@@ -241,13 +241,9 @@ public sealed class GloriousSinowealthTests
     }
 
     [Fact]
-    public void Catalog_ModelOEternal_IsReadOnlyWithMacrosBlocked()
+    public void Catalog_ModelOEternalWithoutHardwareProof_IsNotListed()
     {
-        KnownDevice? device = DeviceCatalog.Find(0x3794, 0xA000);
-
-        device!.Kind.Should().Be(DeviceKind.Mouse);
-        device.Features.Should().OnlyContain(feature => feature.State == FeatureState.NotValidated || feature.Feature == DeviceFeature.Macros);
-        device.Features.Should().Contain(new FeatureSupport(DeviceFeature.Macros, FeatureState.Blocked));
+        DeviceCatalog.Find(0x3794, 0xA000).Should().BeNull();
     }
 
     private static byte[] Block()

@@ -51,6 +51,16 @@ From OM `index.ts` lines 2-8 and NF `CaGpxWb-.js` (filter `vendorId 6421` = `0x1
 - Receivers: `AE1C` (1K), `AE8C` and `AE8A` (8K, OM `LEGACY_HIGH_RATE_RECEIVERS`).
 - Limits: DPI 50 to 30000 in steps of 50 (OM `ninjutsoLegacyEncodeDpi`); polling 1000 Hz, 1000-8000 Hz on the 8K receivers.
 
+### 5.1 Waiting for proof
+
+User rule (2026-12-20): an id enters Mousy's catalog only with a hardware test record or a capture for that id. OM marks every Ninjutso id `verified: false` (`index.ts` lines 17-33, asserted in `index.test.ts` line 19) and has no Ninjutso capture, so the catalog lists none.
+
+| PID | Name | Id source |
+|---|---|---|
+| `AE1C` | Sora V2 receiver (1K) | OM `index.ts` lines 2-8; NF `CaGpxWb-.js` |
+| `AE8C` | Sora V2 8K receiver | OM `index.ts` lines 2-8 (`LEGACY_HIGH_RATE_RECEIVERS`); NF `CaGpxWb-.js` |
+| `AE8A` | Sora V2 8K receiver | OM `index.ts` lines 2-8 (`LEGACY_HIGH_RATE_RECEIVERS`); NF `CaGpxWb-.js` |
+
 ## 6. Unknowns
 
 - The usage page of the cabled mouse's configuration collection (see section 2). Not confirmed by any capture.

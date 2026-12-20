@@ -10,7 +10,7 @@ Desk study, 2026-12-20. No SteelSeries device was contacted. Mousy reads only; e
 | OM | OpenMouse `mouse-protocol`, `src/steelseries/*.ts`, `src/drivers/steelseries/*-hid.ts` | commit `69cc6b9` | AGPL-3.0 (ported with attribution) |
 | LR | libratbag `src/driver-steelseries.c`, `data/devices/steelseries-*.device` | clone of 2026-12-19 | MIT (facts only) |
 
-OM transcribes RC for every model Mousy lists (OM `src/steelseries/aerox3-wireless.ts` lines 3-9). None of it is hardware-verified by OM or Mousy.
+OM transcribes RC for every model Mousy lists (OM `src/steelseries/aerox3-wireless.ts` lines 3-9). OM verified only the Aerox 3 Wireless (`183A`, `1838`) on hardware (OM `src/steelseries/devices.ts` lines 389-415); Mousy verified none.
 
 ## 2. Transport
 
@@ -42,22 +42,31 @@ The policy builds the model's own read requests (section 3) at the collection's 
 
 ## 5. Ids
 
-In the catalog (RC `rivalcfg/devices/*.py`):
+In the catalog (RC `rivalcfg/devices/*.py`), only with a hardware proof that the model exposes the interface 3 vendor page (user decision, 2026-12-20):
 
-| Model | Cable | Receiver | Reads |
-|---|---|---|---|
-| Aerox 3 Wireless | `183A` | `1838` | battery `92` |
-| Aerox 3 Wireless CS2 Dragon Lore Edition | `187A` | `1878` | battery `92` |
-| Aerox 5 Wireless | `1854` | `1852` | battery `92` |
-| Aerox 5 Wireless Destiny 2 Edition | `185E` | `185C` | battery `92` |
-| Aerox 5 Wireless Diablo IV Edition | `1862` | `1860` | battery `92` |
-| Aerox 9 Wireless | `185A` | `1858` | battery `92` |
-| Aerox 9 Wireless WOW Edition | `1876` | `1874` | battery `92` |
-| Prime Wireless | `1842` | `1840` | battery `92` |
-| Prime Mini Wireless | `184A` | `1848` | battery `92` |
-| Rival 3 | `1824`, `184C` (firmware 0.37) | — | firmware `10 00` |
-| Rival 3 Wireless | — | `1830` | battery `AA 01`, firmware `90 00` |
-| Rival 3 Wireless Gen 2 | — | `1872` | battery `AA 01` |
+| Model | Cable | Receiver | Reads | Proof |
+|---|---|---|---|---|
+| Aerox 3 Wireless | `183A` | `1838` | battery `92` | OM `src/steelseries/devices.ts` lines 389-415 (`verified: true`, "every setting exercised on hardware"), OM `docs/steelseries-testing.md` lines 69-70 |
+
+### 5.1 Waiting for proof
+
+These ids and reads come from RC device profiles, which carry no hardware test record (RC's `test/devices` specs check the bytes sent, not a mouse). OM lists each with `verified: false` (OM `src/steelseries/devices.ts`; OM `docs/steelseries-testing.md` line 7: "none hardware-verified yet" for the Rival 3). OpenMouse's app marks several "supported", a status its code never defines as a hardware test (`supported-devices-crosscheck.ts` lines 15-24), so it is not proof. Each enters the catalog once a capture or a hardware report shows its interface 3 vendor page.
+
+| Model | Cable | Receiver | Reads | Id source |
+|---|---|---|---|---|
+| Aerox 3 Wireless CS2 Dragon Lore Edition | `187A` | `1878` | battery `92` | RC `aerox3_wireless_wired.py`, `aerox3_wireless_wireless.py`; OM `docs/steelseries-testing.md` lines 71-72 ("unverified") |
+| Aerox 5 Wireless | `1854` | `1852` | battery `92` | RC `aerox5_wireless_wired.py`, `aerox5_wireless_wireless.py` |
+| Aerox 5 Wireless Destiny 2 Edition | `185E` | `185C` | battery `92` | same |
+| Aerox 5 Wireless Diablo IV Edition | `1862` | `1860` | battery `92` | same |
+| Aerox 9 Wireless | `185A` | `1858` | battery `92` | RC `aerox9_wireless_wired.py`, `aerox9_wireless_wireless.py` |
+| Aerox 9 Wireless WOW Edition | `1876` | `1874` | battery `92` | same |
+| Prime Wireless | `1842` | `1840` | battery `92` | RC `prime_wireless_wired.py`, `prime_wireless_wireless.py` |
+| Prime Mini Wireless | `184A` | `1848` | battery `92` | RC `prime_wireless_wired.py` line 19, `prime_wireless_wireless.py` line 31 |
+| Rival 3 | `1824`, `184C` (firmware 0.37) | — | firmware `10 00` | RC `rival3.py` |
+| Rival 3 Wireless | — | `1830` | battery `AA 01`, firmware `90 00` | RC `rival3_wireless.py` |
+| Rival 3 Wireless Gen 2 | — | `1872` | battery `AA 01` | RC `rival3_wireless_gen2.py` |
+
+The reads of section 3 stay in Mousy's code and tests for these models; only their ids are out of the catalog.
 
 Not done:
 

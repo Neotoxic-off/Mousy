@@ -250,12 +250,9 @@ public sealed class EndgameOp1Tests
     }
 
     [Fact]
-    public void Catalog_Op18KV2_IsReadOnlyMouse()
+    public void Catalog_Op18KV2WithoutHardwareProof_IsNotListed()
     {
-        KnownDevice? device = DeviceCatalog.Find(0x3367, 0x1978);
-
-        device!.Kind.Should().Be(DeviceKind.Mouse);
-        device.Features.Should().OnlyContain(feature => feature.State == FeatureState.NotValidated);
+        DeviceCatalog.Find(0x3367, 0x1978).Should().BeNull();
     }
 
     private static byte[] Config(string blobHex)

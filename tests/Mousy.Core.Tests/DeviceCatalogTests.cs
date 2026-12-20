@@ -32,10 +32,10 @@ public sealed class DeviceCatalogTests
     }
 
     [Theory]
-    [InlineData(0x373E, 0x001C, "Lamzu")]
-    [InlineData(0x373E, 0x006B, "CRDRAKO")]
+    [InlineData(0x37B0, 0x0010, "Lamzu")]
     [InlineData(0x373E, 0x0047, "Attack Shark")]
-    [InlineData(0x36A7, 0xA882, "WLMOUSE")]
+    [InlineData(0x373E, 0x0066, "Vancer")]
+    [InlineData(0x36A7, 0xA866, "WLMOUSE")]
     public void BrandOf_DeviceOnTheSharedCompxOdmId_IsItsRowBrand(int vendorId, int productId, string brand)
     {
         KnownDevice device = DeviceCatalog.Find((ushort)vendorId, (ushort)productId) ?? throw new InvalidOperationException("Device missing.");

@@ -316,16 +316,17 @@ public sealed class Report8Tests
         FakeOpener opener = new();
 
         using IMouseDriver? driver = new Report8Family().Create(
-            Device(0x5418, Collection(0x0001, 0x0002, reportLength: 0), Collection(0xFF02, 0x0002, reportLength: 64), config), opener, (_, _) => Task.CompletedTask);
+            Device(0x3854, Collection(0x0001, 0x0002, reportLength: 0), Collection(0xFF02, 0x0002, reportLength: 64), config), opener, (_, _) => Task.CompletedTask);
 
         driver.Should().BeOfType<Report8Driver>();
         opener.Opened.Should().ContainSingle().Which.Should().Be(config);
     }
 
     [Theory]
-    [InlineData(0x5418, 0xFF02, 64)] // no 16-byte report collection
-    [InlineData(0x5418, 0x0001, 17)] // not vendor-defined
+    [InlineData(0x3854, 0xFF02, 64)] // no 16-byte report collection
+    [InlineData(0x3854, 0x0001, 17)] // not vendor-defined
     [InlineData(0x5618, 0xFF02, 17)] // a G-Wolves id outside the catalog
+    [InlineData(0x5418, 0xFF02, 17)] // Hati-S Plus, waiting for proof
     public void Create_NoCatalogModelOrNoConfigCollection_IsNullAndOpensNothing(int productId, int usagePage, int reportLength)
     {
         FakeOpener opener = new();
@@ -342,7 +343,7 @@ public sealed class Report8Tests
     {
         KnownDevice[] report8 = [.. DeviceCatalog.All.Where(device => DeviceCatalog.Report8ModelOf(device.VendorId, device.ProductId) is not null)];
 
-        report8.Select(device => device.Id).Should().BeEquivalentTo("3710:3414", "3710:5406", "3554:F58F", "3554:F58E", "33E4:5418", "33E4:5419", "33E4:3854");
+        report8.Select(device => device.Id).Should().BeEquivalentTo("3554:F58F", "3554:F58E", "33E4:3854");
         report8.Should().AllSatisfy(device => device.Features.Should().OnlyContain(feature =>
             feature.State == (feature.Feature == DeviceFeature.Macros ? FeatureState.Blocked : FeatureState.NotValidated)));
     }
@@ -380,10 +381,10 @@ public sealed class Report8Tests
     private static byte[] Hex(string hex) => Convert.FromHexString(hex);
 
     private static DetectedDevice Device(ushort productId, params HidInterfaceInfo[] collections) =>
-        new(GWolvesVendorId, productId, "G-Wolves Hati-S Plus", DeviceKind.Mouse, DeviceSupport.ReadOnly, [], collections);
+        new(GWolvesVendorId, productId, "G-Wolves 8K receiver", DeviceKind.Mouse, DeviceSupport.ReadOnly, [], collections);
 
     private static HidInterfaceInfo Collection(ushort usagePage, ushort usage, int reportLength) =>
-        new($@"\\?\hid#vid_33e4&pid_5418&mi_01&col{usagePage:x4}", GWolvesVendorId, 0x5418, 1, usagePage, usage, "HTS Plus", 0, 0, reportLength, reportLength);
+        new($@"\\?\hid#vid_33e4&pid_3854&mi_01&col{usagePage:x4}", GWolvesVendorId, 0x3854, 1, usagePage, usage, "8K receiver", 0, 0, reportLength, reportLength);
 
     private sealed class FakeOpener : IHidOpener
     {

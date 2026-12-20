@@ -15,12 +15,20 @@ Test vectors: the config block OM took from a cabled OP1w 4K v2 diagnostics repo
 
 ## 2. Transport
 
-- Vendor id `0x3367` (the KB65HE keyboard's vendor). Mousy lists only the top-100 model: OP1 8K v2 `0x1978`, wired (OM `op1.ts` lines 186-198; OP1W section 9; UEMC).
+- Vendor id `0x3367` (the KB65HE keyboard's vendor). The top-100 model is the OP1 8K v2 `0x1978`, wired (OM `op1.ts` lines 186-198; OP1W section 9; UEMC). It is not in the catalog (section 2.1).
 - Collection: usage page `0xFF01`, usage `0x02` (OP1W section 1 table, the vendor tool matches on it, `FUN_004034e0`; OM test devices). It is vendor-defined, so `IHidOpener.OpenFeature` opens it. Mousy also requires a feature report length of at least 1041 bytes.
 - Feature report `0xA1`: 64-byte command and reply. Feature report `0xA0`: 1041 bytes, the 1024-byte config block (OP1W section 2; OM `op1.ts` lines 246-250).
 - Request: `A1 <operation> 00 …`, zero padded to 64 bytes. Mousy sends only operations with no argument.
 - Reply: byte 0 is the report byte, byte 1 the status (`01` OK, `03` busy, `07` rejected, `08` wedged), payload from byte 16 (OP1W section 2). The device keeps its last reply until the next command.
 - Timing: one command at a time; send, wait 80 ms (config) or 50 ms (firmware), read; retry up to 3 times, 200 ms apart, while the reply is busy or invalid (OM `egg-op1-hid.ts` `readConfigRaw`, `readFirmware`; OP1W section 2 retry rules).
+
+### 2.1 Waiting for proof
+
+User rule (2026-12-20): an id enters Mousy's catalog only with a hardware test record or a capture for that id. OM has neither for this id (no `verified` flag in `op1.ts`, no capture), and OP1W's captures are of the OP1w 4K v2, another model. The catalog lists no OP1 mouse; the driver and its tests stay.
+
+| PID | Name | Id source |
+|---|---|---|
+| `0x1978` | OP1 8K v2 (wired) | OM `op1.ts` lines 186-198; OM `docs/endgame-gear-devices.md` line 29; UEMC |
 
 ## 3. Commands Mousy reads
 

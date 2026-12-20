@@ -265,11 +265,9 @@ public sealed class NinjutsoTests
     }
 
     [Fact]
-    public void Catalog_EveryNinjutsoId_IsReadOnlyWithMacrosBlocked()
+    public void Catalog_NinjutsoWithoutHardwareProof_ListsNoId()
     {
-        DeviceCatalog.All.Where(device => device.VendorId == 0x1915).Should().HaveCount(3).And.AllSatisfy(device =>
-            device.Features.Should().OnlyContain(feature =>
-                feature.Feature == DeviceFeature.Macros ? feature.State == FeatureState.Blocked : feature.State == FeatureState.NotValidated));
+        DeviceCatalog.All.Where(device => device.VendorId == 0x1915).Should().BeEmpty();
     }
 
     private static byte[] ProfileReply() => Reply("050D00000100000000" + "01");

@@ -17,6 +17,19 @@ public sealed class RazerDriverTests
 
     private static readonly Func<TimeSpan, CancellationToken, Task> NoDelay = (_, _) => Task.CompletedTask;
 
+    // Codec facts of two ids waiting for hardware proof (docs/protocols/razer.md section 7.1), so not in the catalog.
+    private static readonly RazerModel DeathAdderV2 =
+        new(0x0084, "Razer DeathAdder V2", DeviceCatalog.WiredConnection, 0x3F, 20_000, [125, 250, 500, 1000], TimeSpan.FromMicroseconds(600), RazerBattery.None)
+        {
+            DpiStore = 0x00,
+        };
+
+    private static readonly RazerModel DeathAdderV2ProReceiver =
+        new(0x007D, "Razer DeathAdder V2 Pro", "HyperSpeed receiver", 0x3F, 20_000, [125, 250, 500, 1000], TimeSpan.FromMicroseconds(59_900), RazerBattery.LevelAndCharging)
+        {
+            DpiStagesTransactionId = 0xFF,
+        };
+
     [Fact]
     public void Create_DeathAdderV3ProReceiver_OpensItsMouseCollectionWithTheSynapseLock()
     {
@@ -30,21 +43,10 @@ public sealed class RazerDriverTests
         opener.Opened.Should().Equal((mouse, @"Global\RazerLinkReadWriteGuardMutex"));
     }
 
-    [Fact]
-    public void Create_BasiliskV3_OpensTheConsumerCollectionOnInterface3()
-    {
-        HidInterfaceInfo consumer = Collection(0x0099, 3, 0x000C, 0x0001);
-        FakeOpener opener = new();
-
-        using IMouseDriver? driver = new RazerFamily().Create(Device(RazerVendorId, 0x0099, Collection(0x0099, 0, 0x0001, 0x0002), consumer), opener, NoDelay);
-
-        opener.Opened.Select(opened => opened.Collection).Should().Equal(consumer);
-    }
-
     [Theory]
     [InlineData(RazerVendorId, 0x00B7, 0, 0x0001, 0x0006, 91)] // keyboard collection
     [InlineData(RazerVendorId, 0x00B7, 3, 0x000C, 0x0001, 91)] // consumer collection of a model that answers on MI_00
-    [InlineData(RazerVendorId, 0x0099, 0, 0x0001, 0x0002, 91)] // mouse collection of a model that answers on MI_03
+    [InlineData(RazerVendorId, 0x0099, 3, 0x000C, 0x0001, 91)] // Basilisk V3: waiting for hardware proof, not in the table
     [InlineData(RazerVendorId, 0x00B7, 0, 0x0001, 0x0002, 65)] // feature report too short for the 90-byte frame
     [InlineData(RazerVendorId, 0x005C, 0, 0x0001, 0x0002, 91)] // Razer id outside the table: no audited transaction id
     [InlineData(0x046D, 0x00B7, 0, 0x0001, 0x0002, 91)] // another vendor
@@ -156,7 +158,7 @@ public sealed class RazerDriverTests
     {
         using FakeFeatureExchange exchange = new();
         exchange.Reply(Reply("023F0000000200810201"), Reply(Stages), Reply(Polling1000));
-        using RazerDriver driver = new(exchange, Model(0x0084), NoDelay);
+        using RazerDriver driver = new(exchange, DeathAdderV2, NoDelay);
 
         MouseStatus? status = await driver.ReadStatusAsync(CancellationToken.None);
 
@@ -170,7 +172,7 @@ public sealed class RazerDriverTests
     {
         using FakeFeatureExchange exchange = new();
         exchange.Reply(Reply(Firmware21), Reply(Battery25), Reply(NotCharging), Reply(Stages), Reply(Polling1000));
-        using RazerDriver driver = new(exchange, Model(0x007D), NoDelay);
+        using RazerDriver driver = new(exchange, DeathAdderV2ProReceiver, NoDelay);
 
         _ = await driver.ReadStatusAsync(CancellationToken.None);
 
@@ -199,7 +201,15 @@ public sealed class RazerDriverTests
     {
         IEnumerable<KnownDevice> razers = DeviceCatalog.All.Where(device => device.VendorId == RazerVendorId);
 
-        razers.Should().HaveCount(31).And.OnlyContain(device => device.Support == DeviceSupport.ReadOnly && device.Name.StartsWith("Razer ", StringComparison.Ordinal));
+        razers.Should().HaveCount(10).And.OnlyContain(device => device.Support == DeviceSupport.ReadOnly && device.Name.StartsWith("Razer ", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(0x008A, 0x00)]
+    [InlineData(0x00B6, 0x01)]
+    public void Catalog_DpiStoreByte_MatchesTheHardwareTestedDriver(int productId, int expected)
+    {
+        Model((ushort)productId).DpiStore.Should().Be((byte)expected);
     }
 
     private static RazerModel Model(ushort productId) =>

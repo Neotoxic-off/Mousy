@@ -44,8 +44,26 @@ Every write (type `02`), and these reads Mousy has no use for yet: `03` DPI stag
 From VCC `paramter.js` (`DeviceProductId`, `DeviceNameObj`, `DeviceTypeObj`, `DefWireless`) and OM `index.ts` lines 15-30, `hid.ts` lines 64-68:
 
 - Receivers (`dongle`): `0x0005` and `0x1001` "VAXEE Wireless", `0x1002` "VAXEE 4K Wireless", `0x2001` "VAXEE 4K Wireless 1.0" (4K/8K dongle VXD02), `0x2002` "VAXEE 8K Wireless".
-- Mice of the top 100: `0x1003` XE, `0x1004` NP-01S (VCC: "ZYGEN NP-01S"), `0x1005` AX, `0x1006` NP-01 (VCC: "ZYGEN NP-01"), `0x1010` E1, `0x1012` XE V2, `0x1014` NP-01S V3, `0x1015` NP-01 Ergo. Mousy lists them as the mouse on its cable: the receivers report them as the paired mouse, and OM treats a non-receiver id as USB (`hid.ts` lines 130-131, 218-220). Not confirmed on hardware.
+- Mice of the top 100: `0x1003` XE, `0x1004` NP-01S (VCC: "ZYGEN NP-01S"), `0x1005` AX, `0x1006` NP-01 (VCC: "ZYGEN NP-01"), `0x1010` E1, `0x1012` XE V2, `0x1014` NP-01S V3, `0x1015` NP-01 Ergo. A mouse id is the mouse on its cable: the receivers report them as the paired mouse, and OM treats a non-receiver id as USB (`hid.ts` lines 130-131, 218-220). Only `0x1010` and `0x2001` are confirmed on hardware (section 5.1).
 - Polling choices: `0x1002`, `0x2001`, `0x2002` 500-4000 Hz, every other id 500 and 1000 Hz (OM's safe subset; VCC calls `0x2002` an 8K receiver). DPI 100 to 26000 in steps of 50 (OM `index.ts` lines 8-12).
+
+### 5.1 Waiting for proof
+
+User rule (2026-12-20): an id enters Mousy's catalog only with a hardware test record or a capture for that id. In the catalog: the E1 on its cable `0x1010` and the VXD02 receiver `0x2001`, both tested by OM on Windows (`docs/vaxee-testing.md` lines 13-60). The ids below stay out until a capture or a hardware report covers them.
+
+| PID | Name | Id source |
+|---|---|---|
+| `0x1012` | XE V2 | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1004` | NP-01S | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1014` | NP-01S V3 | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1003` | XE | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1005` | Outset AX | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1015` | NP-01 Ergo | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1006` | NP-01 | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x0005` | VAXEE receiver (1K) | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1001` | VAXEE receiver (1K) | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x1002` | VAXEE 4K receiver | VCC `paramter.js`; OM `index.ts` lines 15-30 |
+| `0x2002` | VAXEE 8K receiver | VCC `paramter.js`; OM `index.ts` lines 15-30 |
 
 ## 6. Unknowns
 

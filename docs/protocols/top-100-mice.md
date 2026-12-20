@@ -61,99 +61,99 @@ Column notes:
 | 4 | Logitech | G Pro X Superlight 2 (incl. SE) | Wireless | 046D | w C09B; rx C54D; wpid 40A9 | Logitech HID++ 2.0 | OM logitech/index.ts:95; SOL docs/devices/PRO X 2 40A9.text; KP |
 | 5 | Logitech | G305 | Wireless | 046D | wpid 4074; rx unknown (OM calls C539 "HERO-era") | Logitech HID++ 2.0 | LRB logitech-g305.device; SOL docs/devices/G305 …4074.text |
 | 6 | Razer | Viper V3 Pro | Wireless | 1532 | w 00C0, wl 00C1 | Razer | OR:106-107 |
-| 7 | Logitech | G703 (and G703 Hero) | Wireless | 046D | w C087, wpid 4070; Hero w C090, wpid 4086 | Logitech HID++ 2.0 | LRB logitech-g703.device, logitech-g703-hero.device |
-| 8 | Logitech | G203 | Wired | 046D | C084 (Prodigy), C092 (Lightsync), C09D | Logitech HID++ 2.0 | LRB logitech-g102-g203.device; OM logitech/index.ts:61-63 |
+| 7 | Logitech | G703 (and G703 Hero) | Wireless | 046D | w C087, wpid 4070; Hero w C090, wpid 4086 | Logitech HID++ 2.0 (C087 in the catalog; C090 not in the catalog: no hardware proof) | LRB logitech-g703.device, logitech-g703-hero.device |
+| 8 | Logitech | G203 | Wired | 046D | C084 (Prodigy), C092 (Lightsync), C09D | Logitech HID++ 2.0 (not in the catalog: no hardware proof) | LRB logitech-g102-g203.device; OM logitech/index.ts:61-63 |
 | 9 | Logitech | G502 Hero | Wired | 046D | C08B | Logitech HID++ 2.0 | LRB logitech-g502-hero.device; UID |
-| 10 | Logitech | G502 X Lightspeed | Wireless | 046D | w C098; wpid 409F | Logitech HID++ 2.0 | LRB logitech-g502-x-wireless.device; OM logitech/index.ts:90 |
-| 11 | Razer | Basilisk V3 | Wired | 1532 | 0099 | Razer | OR:82 |
-| 12 | Razer | DeathAdder V3 HyperSpeed | Wireless | 1532 | w 00C4, wl 00C5 | Razer | OR:110-111 |
-| 13 | Razer | Basilisk V3 Pro (and 35K) | Wireless | 1532 | w 00AA, wl 00AB; 35K w 00CC, wl 00CD | Razer | OR:93-94, 115-116 |
-| 14 | Glorious | Model O Eternal | Wired | 3794 | A000 | Glorious SinoWealth (in the catalog, read-only: `glorious-sinowealth.md`) | LRB glorious-model-o-eternal.device; OM glorious-sinowealth/index.ts:64 |
+| 10 | Logitech | G502 X Lightspeed | Wireless | 046D | w C098; wpid 409F | Logitech HID++ 2.0 (not in the catalog: no hardware proof) | LRB logitech-g502-x-wireless.device; OM logitech/index.ts:90 |
+| 11 | Razer | Basilisk V3 | Wired | 1532 | 0099 | Razer (not in the catalog: no hardware proof) | OR:82 |
+| 12 | Razer | DeathAdder V3 HyperSpeed | Wireless | 1532 | w 00C4, wl 00C5 | Razer (not in the catalog: no hardware proof) | OR:110-111 |
+| 13 | Razer | Basilisk V3 Pro (and 35K) | Wireless | 1532 | w 00AA, wl 00AB; 35K w 00CC, wl 00CD | Razer (not in the catalog: no hardware proof) | OR:93-94, 115-116 |
+| 14 | Glorious | Model O Eternal | Wired | 3794 | A000 | Glorious SinoWealth (not in the catalog: no hardware proof; `glorious-sinowealth.md`) | LRB glorious-model-o-eternal.device; OM glorious-sinowealth/index.ts:64 |
 | 15 | Logitech | G Pro X Superlight | Wireless | 046D | w C094; wpid 4093; rx C547 | Logitech HID++ 2.0 | LRB logitech-g-pro-x-wireless-superlight.device; OM drivers/vendors.ts:823 |
 | 16 | Redragon | M612 Predator | Wired | 04D9 | FC61 | Redragon (Holtek) | OM redragon/m612.ts:26; OM redragon/holtek.ts:19 |
-| 17 | Razer | DeathAdder V4 Pro | Wireless | 1532 | w 00BE, wl 00BF | Razer | OR:104-105 |
-| 18 | Razer | DeathAdder V3 Pro | Wireless | 1532 | w 00B6, wl 00B7; alt w 00C2, wl 00C3 | Razer | OR:100-101, 108-109 |
+| 17 | Razer | DeathAdder V4 Pro | Wireless | 1532 | w 00BE, wl 00BF | Razer (not in the catalog: no hardware proof) | OR:104-105 |
+| 18 | Razer | DeathAdder V3 Pro | Wireless | 1532 | w 00B6, wl 00B7; alt w 00C2, wl 00C3 | Razer (00B6, 00B7 in the catalog; alt 00C2, 00C3 not in the catalog: no hardware proof) | OR:100-101, 108-109 |
 | 19 | Corsair | Sabre V2 Pro | Wireless | 1B1C | rx 2B2A; w unknown | Corsair (protocol not confirmed; not in the catalog) | LH 1b1c:2b2a |
-| 20 | Lamzu | Maya X | Wireless | 373E | w 001C, rx 1K 001D, rx 8K 001E | CompX page/command | OM lamzu/index.ts:75-77 |
+| 20 | Lamzu | Maya X | Wireless | 373E | w 001C, rx 1K 001D, rx 8K 001E | CompX page/command (not in the catalog: no hardware proof) | OM lamzu/index.ts:75-77 |
 | 21 | Logitech | G Pro Wireless | Wireless | 046D | w C088; wpid 4079 | Logitech HID++ 2.0 | LRB logitech-g-pro-wireless.device; SOL docs/devices |
 | 22 | Razer | Viper V3 HyperSpeed | Wireless | 1532 | wl 00B8 | Razer | OR:102; OM razer/devices.ts:604 |
 | 23 | Razer | Viper V2 Pro | Wireless | 1532 | w 00A5, wl 00A6 | Razer | OR:89-90 |
 | 24 | ZOWIE | EC2-CW | Wireless | unknown | unknown | none | — |
 | 25 | ZOWIE | EC2-DW | Wireless | unknown | unknown | none | — |
-| 26 | Logitech | G Pro X Superlight 2 DEX | Wireless | 046D | w C0A0; rx C54D; wpid unknown | Logitech HID++ 2.0 | OM logitech/index.ts:96; OM drivers/vendors.ts:822 |
-| 27 | Finalmouse | UltralightX | Wireless | 361D | w 0102, rx 0100 | Finalmouse | OM finalmouse/index.ts:61-62; LH 361d:0100 |
+| 26 | Logitech | G Pro X Superlight 2 DEX | Wireless | 046D | w C0A0; rx C54D; wpid unknown | Logitech HID++ 2.0 (C0A0 not in the catalog: no hardware proof; rx C54D in the catalog) | OM logitech/index.ts:96; OM drivers/vendors.ts:822 |
+| 27 | Finalmouse | UltralightX | Wireless | 361D | w 0102, rx 0100 | Finalmouse (not in the catalog: no hardware proof) | OM finalmouse/index.ts:61-62; LH 361d:0100 |
 | 28 | Redragon | M908 Impact | Wired | 04D9 | FC4D | Redragon (Holtek) | OM redragon/m908.ts:36; UID |
 | 29 | ZOWIE | EC2 (wired: EC2, -A, -B, -C) | Wired | unknown | unknown | none | — |
 | 30 | Pulsar | eS FS-1 | Wireless | 3710 (implied) | USB PID unknown; CID/MID 575B | Report-8 flash | OM drivers/pulsar/model-names.ts:96 |
-| 31 | Razer | Basilisk V3 X HyperSpeed | Wireless | 1532 | wl 00B9 | Razer | OR:103 |
+| 31 | Razer | Basilisk V3 X HyperSpeed | Wireless | 1532 | wl 00B9 | Razer (not in the catalog: no hardware proof) | OR:103 |
 | 32 | Logitech | G Pro X Superlight 2c | Wireless | 046D | unknown | Logitech HID++ 2.0 | — |
 | 33 | VAXEE | E1 | Wireless | 3057 | 1010 | VAXEE | OM vaxee/index.ts:22-27 |
-| 34 | Razer | Viper Mini Signature Edition | Wireless | 1532 | w 009E, wl 009F | Razer | OR:85-86 |
+| 34 | Razer | Viper Mini Signature Edition | Wireless | 1532 | w 009E, wl 009F | Razer (not in the catalog: no hardware proof) | OR:85-86 |
 | 35 | Razer | Viper Ultimate | Wireless | 1532 | w 007A, wl 007B | Razer | OR:62-63; UID |
-| 36 | VAXEE | XE V2 | Wireless | 3057 | 1012 | VAXEE | OM vaxee/index.ts:22-27 |
-| 37 | Razer | Orochi V2 | Wireless | 1532 | rx 0094; 2026 rx 00E0 | Razer | OR:78, 127 |
-| 38 | Lamzu | Maya | Wireless | 37B0 | w 0011, rx 1K 0013, rx 8K 0015 | CompX page/command | OM lamzu/index.ts:197-199 |
+| 36 | VAXEE | XE V2 | Wireless | 3057 | 1012 | VAXEE (not in the catalog: no hardware proof) | OM vaxee/index.ts:22-27 |
+| 37 | Razer | Orochi V2 | Wireless | 1532 | rx 0094; 2026 rx 00E0 | Razer (not in the catalog: no hardware proof) | OR:78, 127 |
+| 38 | Lamzu | Maya | Wireless | 37B0 | w 0011, rx 1K 0013, rx 8K 0015 | CompX page/command (not in the catalog: no hardware proof) | OM lamzu/index.ts:197-199 |
 | 39 | Pulsar | Xlite V3 eS | Wireless | unknown | unknown | unknown (Pulsar) | — |
 | 40 | Finalmouse | Starlight-12 | Wireless | unknown | unknown (OMA:319 pairs it with ULX on 0100, unconfirmed) | unknown | — |
-| 41 | WLMOUSE | Beast X | Wireless | 36A7 | w A884, rx 8K A883, rx 1K A882; Beast X 4K A887 (other protocol) | CompX page/command | CAT; OMA:282, 287 |
+| 41 | WLMOUSE | Beast X | Wireless | 36A7 | w A884, rx 8K A883, rx 1K A882; Beast X 4K A887 (other protocol) | CompX page/command (not in the catalog: no hardware proof) | CAT; OMA:282, 287 |
 | 42 | ZOWIE | U2-DW | Wireless | unknown | unknown | none | — |
 | 43 | Razer | Naga V2 HyperSpeed | Wireless | 1532 | rx 00B4 | Razer | OR:99 |
 | 44 | ASUS | ROG Harpe Ace 2 (Harpe II Ace) | Wireless | 0B05 | unknown | ASUS ROG (not in the catalog: PID unknown) | — |
 | 45 | Razer | DeathAdder Essential | Wired | 1532 | 006E, 0071 (White), 0098 (2021) | Razer | OR:54, 57, 81 |
-| 46 | VAXEE | NP-01S | Both | 3057 | wl 1004; "VAXEE Wired" 0004 (model not named) | VAXEE | OM vaxee/index.ts:22-27; LH 3057:0004 |
+| 46 | VAXEE | NP-01S | Both | 3057 | wl 1004; "VAXEE Wired" 0004 (model not named) | VAXEE (not in the catalog: no hardware proof) | OM vaxee/index.ts:22-27; LH 3057:0004 |
 | 47 | ZOWIE | EC2-EW | Wireless | unknown | unknown | none | — |
-| 48 | VAXEE | NP-01S V3 | Wireless | 3057 | 1014 | VAXEE | OM vaxee/index.ts:22-27 |
-| 49 | Pulsar | X2 CrazyLight | Wireless | 3710 | w 3414; 8K rx 5406; CID/MID 571B, 5746 | Report-8 flash | LH 3710:3414; OM drivers/pulsar/pulsar-hid.ts:180; OM drivers/pulsar/model-names.ts:32, 75 |
-| 50 | Lamzu | Maya X V2 | Wireless | 373E / 37B0 | wl 373E:0016; w 37B0:001F | CompX page/command | OM lamzu/index.ts:74, 205 |
+| 48 | VAXEE | NP-01S V3 | Wireless | 3057 | 1014 | VAXEE (not in the catalog: no hardware proof) | OM vaxee/index.ts:22-27 |
+| 49 | Pulsar | X2 CrazyLight | Wireless | 3710 | w 3414; 8K rx 5406; CID/MID 571B, 5746 | Report-8 flash (not in the catalog: no hardware proof) | LH 3710:3414; OM drivers/pulsar/pulsar-hid.ts:180; OM drivers/pulsar/model-names.ts:32, 75 |
+| 50 | Lamzu | Maya X V2 | Wireless | 373E / 37B0 | wl 373E:0016; w 37B0:001F | CompX page/command (not in the catalog: no hardware proof) | OM lamzu/index.ts:74, 205 |
 | 51 | Pulsar | ZywOo The Chosen Mouse Gen.2 | Wireless | 3710 (implied) | USB PID unknown; CID/MID 5744, 5745, 5764 | Report-8 flash | OM drivers/pulsar/model-names.ts:73-74, 105 |
 | 52 | SOLAKAKA | SM600 | Wireless | unknown | unknown | unknown | — |
 | 53 | Pulsar | X2N CrazyLight | Wireless | 3710 (implied) | USB PID unknown; CID/MID 5719, 571A (Mini), 574D, 574E (Medium) | Report-8 flash | OM drivers/pulsar/model-names.ts:30-31, 82-83 |
 | 54 | Finalmouse | Ultralight 2 | Wired | unknown | unknown | none known | — |
 | 55 | GravaStar | Mercury M2 | Wireless | 3554 | one of rx F54B, F575, F548, F577 / w F576, F549; per-model split unknown | Report-8 flash | OM drivers/gravastar/products.ts |
-| 56 | Lamzu | Inca | Wireless | 37B0 | w 0009, rx 1K 000F, rx 8K 0010 | CompX page/command | OM lamzu/index.ts:194-196 |
-| 57 | VAXEE | XE | Wireless | 3057 | wl 1003; wired unknown | VAXEE | OM vaxee/index.ts:22-27 |
-| 58 | VAXEE | Outset AX | Wireless | 3057 | wl 1005 ("AX Wireless"); wired unknown | VAXEE | OM vaxee/index.ts:22-27 |
-| 59 | Logitech | G Pro 2 Lightspeed | Wireless | 046D | w C09A; rx C543; wpid unknown | Logitech HID++ 2.0 | OM logitech/index.ts:99; OM drivers/vendors.ts:822; LH 046d:c09a |
+| 56 | Lamzu | Inca | Wireless | 37B0 | w 0009, rx 1K 000F, rx 8K 0010 | CompX page/command (rx 1K 000F not in the catalog: no hardware proof) | OM lamzu/index.ts:194-196 |
+| 57 | VAXEE | XE | Wireless | 3057 | wl 1003; wired unknown | VAXEE (not in the catalog: no hardware proof) | OM vaxee/index.ts:22-27 |
+| 58 | VAXEE | Outset AX | Wireless | 3057 | wl 1005 ("AX Wireless"); wired unknown | VAXEE (not in the catalog: no hardware proof) | OM vaxee/index.ts:22-27 |
+| 59 | Logitech | G Pro 2 Lightspeed | Wireless | 046D | w C09A; rx C543; wpid unknown | Logitech HID++ 2.0 (not in the catalog: no hardware proof) | OM logitech/index.ts:99; OM drivers/vendors.ts:822; LH 046d:c09a |
 | 60 | Aula | SC620 | Wireless | unknown | unknown | unknown | — |
 | 61 | ZOWIE | FK1 (wired: FK1, -B, -C, +) | Wired | unknown | unknown | none | — |
 | 62 | ZOWIE | U2-EW | Wireless | unknown | unknown | none | — |
 | 63 | Redragon | M810 Pro (Taipan Pro) | Wireless | unknown | unknown | Redragon (OMA lists a driver, no id) | OMA:91 |
 | 64 | Pulsar | eS Xlite | Wireless | unknown | unknown | unknown (Pulsar) | — |
-| 65 | Lamzu | Thorn V2 | Wireless | 37B0 | w 0021, wl 0023; 54H20 w 0030; shared rx 002E | CompX page/command | OM lamzu/index.ts:206-207, 214-215 |
+| 65 | Lamzu | Thorn V2 | Wireless | 37B0 | w 0021, wl 0023; 54H20 w 0030; shared rx 002E | CompX page/command (not in the catalog: no hardware proof) | OM lamzu/index.ts:206-207, 214-215 |
 | 66 | Redragon | M602 | Wired | 04D9 | FC38 (usb.ids: "M602-RGB") | Redragon (Holtek) | UID |
 | 67 | ZOWIE | FK2-DW | Wireless | unknown | unknown | none | — |
 | 68 | ZOWIE | EC3-DW | Wireless | unknown | unknown | none | — |
 | 69 | ATK / VXE | Dragonfly R1 SE+ | Wireless | 3554 / 373B | 3554: F58E, F58F; 373B: 1085 (R1 SE/SE+ 1K rx) | Report-8 flash | OMA:270; OM drivers/atk/products.ts:118; OM atk/index.ts:9 |
 | 70 | Pulsar | Xlite V4 eS | Wireless | unknown | unknown (3710:3401 is the non-eS "Xlite v4", LH) | unknown (Pulsar) | — |
-| 71 | Logitech | G903 (and G903 Hero) | Wireless | 046D | w C086, wpid 4067; Hero w C091, wpid 4087 | Logitech HID++ 2.0 | LRB logitech-g903.device, logitech-g903-hero.device |
+| 71 | Logitech | G903 (and G903 Hero) | Wireless | 046D | w C086, wpid 4067; Hero w C091, wpid 4087 | Logitech HID++ 2.0 (C091 in the catalog; C086 not in the catalog: no hardware proof) | LRB logitech-g903.device, logitech-g903-hero.device |
 | 72 | Razer | Viper Mini | Wired | 1532 | 008A | Razer | OR:72; UID |
-| 73 | VAXEE | NP-01 Ergo | Wireless | 3057 | 1015 | VAXEE | OM vaxee/index.ts:22-27 |
-| 74 | Lamzu | Thorn | Wireless | 37B0 | w 0017, rx 1K 0019, rx 8K 001B | CompX page/command | OM lamzu/index.ts:200-202 |
-| 75 | Endgame Gear | OP1 8k V2 | Wired | 3367 | 1978 | Endgame Gear OP1 (in the catalog, read-only: `endgame-op1.md`) | OM endgame-gear/op1.ts:186-188 |
-| 76 | WLMOUSE | Beast X Mini ("Beast Mini") | Wireless | 36A7 | w A886, rx 8K A885, rx 1K A882 | CompX page/command | CAT; OMA:283 |
+| 73 | VAXEE | NP-01 Ergo | Wireless | 3057 | 1015 | VAXEE (not in the catalog: no hardware proof) | OM vaxee/index.ts:22-27 |
+| 74 | Lamzu | Thorn | Wireless | 37B0 | w 0017, rx 1K 0019, rx 8K 001B | CompX page/command (not in the catalog: no hardware proof) | OM lamzu/index.ts:200-202 |
+| 75 | Endgame Gear | OP1 8k V2 | Wired | 3367 | 1978 | Endgame Gear OP1 (not in the catalog: no hardware proof; `endgame-op1.md`) | OM endgame-gear/op1.ts:186-188 |
+| 76 | WLMOUSE | Beast X Mini ("Beast Mini") | Wireless | 36A7 | w A886, rx 8K A885, rx 1K A882 | CompX page/command (not in the catalog: no hardware proof) | CAT; OMA:283 |
 | 77 | UtechSmart | Venus Pro | Wireless | unknown | unknown (wired Venus is 04D9:FC55) | unknown | OM utechsmart/venus.ts:20-21 (wired Venus only) |
-| 78 | WLMOUSE | Beast X Pro | Wireless | 36A7 | w A871, rx 8K A870 | CompX page/command | CAT; OMA:284 |
-| 79 | Ninjutso | Sora V2 | Wireless | 1915 | mouse AE11-AE16; rx AE1C, AE8C, AE8A | Ninjutso (receivers in the catalog, read-only: `ninjutso.md`; cabled mouse left out, config page 0x00FF) | OM ninjutso/index.ts:2-8; NinjaForce panel CaGpxWb-.js |
+| 78 | WLMOUSE | Beast X Pro | Wireless | 36A7 | w A871, rx 8K A870 | CompX page/command (not in the catalog: no hardware proof) | CAT; OMA:284 |
+| 79 | Ninjutso | Sora V2 | Wireless | 1915 | mouse AE11-AE16; rx AE1C, AE8C, AE8A | Ninjutso (not in the catalog: no hardware proof; `ninjutso.md`; cabled mouse also has config page 0x00FF) | OM ninjutso/index.ts:2-8; NinjaForce panel CaGpxWb-.js |
 | 80 | Attack Shark | X3 | Wireless | 1D57 / 25A7 | rx FA60, w FA61, shared with R1, X11, X6 (model id 0x4D only in receiver messages); 25A7 PID unknown | Attack Shark (not in the catalog: no unique PID, config on page 0x000B, write-only) | OM drivers/attackshark/hid.ts:100-108, 315-317; OM docs/attackshark-x3-testing.md |
 | 81 | ZOWIE | S2-DW | Wireless | unknown | unknown | none | — |
 | 82 | Pulsar | ZywOo The Chosen Mouse | Wireless | unknown | unknown | unknown (Pulsar) | — |
-| 83 | Razer | DeathAdder V3 | Wired | 1532 | 00B2 | Razer | OR:97 |
+| 83 | Razer | DeathAdder V3 | Wired | 1532 | 00B2 | Razer (not in the catalog: no hardware proof) | OR:97 |
 | 84 | ZOWIE | EC1-CW | Wireless | unknown | unknown | none | — |
-| 85 | G-Wolves | Hati-S+ 4K | Wireless | 33E4 | "HTS Plus" w 5418, 5419; rx unknown | Report-8 flash | OM drivers/gwolves/products.ts:77, 81 |
+| 85 | G-Wolves | Hati-S+ 4K | Wireless | 33E4 | "HTS Plus" w 5418, 5419; rx unknown | Report-8 flash (not in the catalog: no hardware proof) | OM drivers/gwolves/products.ts:77, 81 |
 | 86 | Finalmouse | Starlight Pro | Wireless | unknown | unknown | none known | — |
 | 87 | Razer | Cobra | Wired | 1532 | 00A3 | Razer | OR:88 |
-| 88 | Razer | DeathAdder V2 Pro | Wireless | 1532 | w 007C, wl 007D | Razer | OR:64-65 |
-| 89 | Finalmouse | Starlight X | Wireless | 361D | w 0310, 0311; rx 0300, 0301 | Finalmouse | OM finalmouse/index.ts:57-60 |
+| 88 | Razer | DeathAdder V2 Pro | Wireless | 1532 | w 007C, wl 007D | Razer (not in the catalog: no hardware proof) | OR:64-65 |
+| 89 | Finalmouse | Starlight X | Wireless | 361D | w 0310, 0311; rx 0300, 0301 | Finalmouse (not in the catalog: no hardware proof) | OM finalmouse/index.ts:57-60 |
 | 90 | Razer | DeathAdder Elite | Wired | 1532 | 005C | Razer | OR:43; UID |
 | 91 | TMKB | Falcon M1 | Wireless | unknown | unknown | unknown | — |
 | 92 | Finalmouse | Air58 Ninja | Wired | unknown | unknown | none known | — |
 | 93 | Redragon | M916 Pro | Wireless | unknown | unknown | Redragon (OMA lists a driver, no id) | OMA:86 |
 | 94 | ZOWIE | S2 (wired) | Wired | unknown | unknown | none | — |
-| 95 | VAXEE | NP-01 | Both | 3057 | wl 1006; wired unknown | VAXEE | OM vaxee/index.ts:22-27 |
-| 96 | Lamzu | Atlantis Mini | Wireless | 37B0 / 3554 | 37B0: w 0028, rx 8K 002A, rx 1K 002B; older 4K: 3554 w F50F, wl F50D, F510 | CompX (37B0) / Report-8 flash (3554) | OM lamzu/index.ts:210-212; OM lamzu/atlantis.ts:235-237 |
+| 95 | VAXEE | NP-01 | Both | 3057 | wl 1006; wired unknown | VAXEE (not in the catalog: no hardware proof) | OM vaxee/index.ts:22-27 |
+| 96 | Lamzu | Atlantis Mini | Wireless | 37B0 / 3554 | 37B0: w 0028, rx 8K 002A, rx 1K 002B; older 4K: 3554 w F50F, wl F50D, F510 | CompX (37B0) / Report-8 flash (3554) (not in the catalog: no hardware proof) | OM lamzu/index.ts:210-212; OM lamzu/atlantis.ts:235-237 |
 | 97 | GravaStar | Mercury X Pro | Wireless | 3554 | same id set as row 55; per-model split unknown | Report-8 flash | OM drivers/gravastar/products.ts |
 | 98 | Razer | Naga V3 Pro | Wireless | 1532 | w 00E7, wl 00E8 | Razer | OM razer/devices.ts:680-681 |
-| 99 | Razer | DeathAdder V2 | Wired | 1532 | 0084 | Razer | OR:68; UID |
+| 99 | Razer | DeathAdder V2 | Wired | 1532 | 0084 | Razer (not in the catalog: no hardware proof) | OR:68; UID |
 | 100 | ZOWIE | FK2-EW | Wireless | unknown | unknown | none | — |
 
 Rows 101-105, for reference: WLMOUSE Beast X Max (36A7 A881/A880, CAT), Logitech G502 X (wired, 046D C099), MCHOSE G3 V2 Pro, ZOWIE ZA13-DW, Razer Basilisk V3 35K (1532 00CB).
@@ -172,7 +172,7 @@ Rows 101-105, for reference: WLMOUSE Beast X Max (36A7 A881/A880, CAT), Logitech
 | Finalmouse | 27, 89 | 2 | OM `finalmouse/index.ts`, `drivers/finalmouse/hid.ts`. Mousy: `FinalmouseFamily`, read-only, ULX receiver `0100` and Starlight X `0300`/`0301`/`0310`/`0311`; ULX on its cable (`0102`) left out (`finalmouse.md`) |
 | Glorious SinoWealth | 14 | 1 | OM `glorious-sinowealth/index.ts`, `drivers/glorious/sinowealth-hid.ts`; LRB `Driver=sinowealth`. Mousy: `GloriousSinowealthFamily`, read-only (`glorious-sinowealth.md`) |
 | Endgame Gear OP1 | 75 | 1 | OM `endgame-gear/op1.ts`, `drivers/endgame/egg-op1-hid.ts`. Mousy: `EndgameOp1Family`, read-only (`endgame-op1.md`) |
-| ASUS ROG | 44 | 1 | OM `asus/devices.ts`, `drivers/asus/hid.ts`; LRB `src/driver-asus.c`. The family is in Mousy, read-only (35 other ASUS ids, `docs/protocols/asus.md`); the Harpe Ace 2 is not: no source gives its USB PID (OM `asus/devices.ts` lists the Harpe Ace Aim Lab `1A92`/`1A94` and Mini `1B63`, and `1B65` is an Omni pair-list id) |
+| ASUS ROG | 44 | 1 | OM `asus/devices.ts`, `drivers/asus/hid.ts`; LRB `src/driver-asus.c`. The family is in Mousy, read-only (2 other ASUS ids proven on hardware, the rest waiting for proof in `docs/protocols/asus.md`); the Harpe Ace 2 is not: no source gives its USB PID (OM `asus/devices.ts` lists the Harpe Ace Aim Lab `1A92`/`1A94` and Mini `1B63`, and `1B65` is an Omni pair-list id) |
 | Corsair | 19 | 1 | OM `corsair/bragi.ts` (no source names the Sabre V2 Pro's protocol). Not in Mousy: OM, libratbag and the OM captures have no `2B2A` entry, so Bragi vs NXP is a guess |
 | Ninjutso | 79 | 1 | OM `ninjutso/index.ts`, `drivers/ninjutso/hid.ts`. Mousy: `NinjutsoFamily`, read-only, receivers `AE1C`, `AE8C`, `AE8A` only (`ninjutso.md`) |
 | Attack Shark | 80 | 1 | OM `drivers/attackshark/hid.ts`. Not in Mousy: the X3's PIDs `1D57:FA60`/`FA61` are shared with the R1, X11 and X6; its config collection is usage page `0x000B` (MI_02, not vendor-defined, battery on `0x000A`); it has no read-back (OM `docs/attackshark-x3-testing.md` lines 6-7, 15-18, 35) |

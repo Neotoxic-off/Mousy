@@ -28,7 +28,7 @@ Files read in `mouse-protocol` (line ranges at the commit above):
 Files checked in `openmouse`:
 
 - `src/device/wlmouse.ts`: UI helpers only, no protocol.
-- `src/features/hardware-test/supported-devices-data.ts:282-287`: Beast Miao is **not** in the tested-device catalog. The listed WLMouse models are Beast X, Beast Mini, Beast X Pro, Sword X and Beast Max.
+- `src/features/hardware-test/supported-devices-data.ts:282-287`: Beast Miao is **not** in the supported-devices table (not a hardware test record, see section 8). The listed WLMouse models are Beast X, Beast Mini, Beast X Pro, Sword X and Beast Max.
 
 ### Which driver handles the Beast Miao
 
@@ -168,7 +168,7 @@ Code table (`index.ts:5-8`). The write uses the first match, so 1000 Hz is sent 
 How the allowed rates are chosen (`hid.ts:381-392`):
 - Start from all rates (125..8000).
 - Remove the ones above the "max Hz", if a max is known.
-- The max is `WLMOUSE_MAX_POLLING_HZ[pid]`. Only `0xa882` (1K receiver) → 1000 is listed (`src/drivers/vendors.ts:939-941`). Mousy holds it as the A882 row of `DeviceCatalog.Compx.cs` (125-1000 Hz): the UI offers only those rates and the driver rejects any other before sending.
+- The max is `WLMOUSE_MAX_POLLING_HZ[pid]`. Only `0xa882` (1K receiver) → 1000 is listed (`src/drivers/vendors.ts:939-941`). Mousy's per-row limits (`DeviceCatalog.Compx.cs`) would hold it (125-1000 Hz: the UI offers only those rates and the driver rejects any other before sending), but A882 waits for proof (section 8), so it is not in the catalog.
 - Otherwise the driver takes `(\d+)K` from the USB product string, for example "8K" → 8000.
 - With no match there is no limit.
 - The code has **no wired vs wireless difference**: the same table and command apply to `0xA866` and `0xA867`.
@@ -375,7 +375,7 @@ Response vectors (offset 0, shapes taken from the fake device in `hid.test.ts:48
 
 ## 7. Lamzu (same CompX protocol, read-only)
 
-Mousy's WLMOUSE driver also reads the Lamzu models of the top-100 list (`docs/protocols/top-100-mice.md` rows 20, 38, 50, 56, 65, 74, 96). Source: OpenMouse `mouse-protocol` commit `69cc6b9` (AGPL-3.0). No Lamzu was tested on hardware: every feature stays NotValidated, macros Blocked.
+Mousy's WLMOUSE driver also reads the Lamzu models of the top-100 list (`docs/protocols/top-100-mice.md` rows 20, 38, 50, 56, 65, 74, 96). Source: OpenMouse `mouse-protocol` commit `69cc6b9` (AGPL-3.0). No Lamzu was tested on hardware: every feature stays NotValidated, macros Blocked. Since the proof audit only the rows of section 8.1 are in the catalog; sections 7 and 7.1 describe the protocol and every id found.
 
 - **Same commands.** The generic Lamzu driver (`src/drivers/lamzu/hid.ts` lines 96-160) uses targets `00`/`01`/`02`, the 64-byte report 0 frame and the reads of sections 4.1, 4.2, 4.3 (active profile), 4.4, 4.5, 4.6, 4.7, 4.8 (`01 84`, `01 89`, `01 8A`, `01 8B`) and the sleep read of 4.9 (`00 87`), plus the paired-product read (`01 00 8B`). Lift-off codes (`87`/`01`/`02`, `hid.ts` lines 109-113), polling codes (`src/lamzu/index.ts` lines 250-253) and the DPI table (`src/compx/codec.ts` lines 24-35) decode as here. These Lamzu models need no `mouseTarget` override (`index.ts` lines 148-152).
 - **Not sent to Lamzu.** It never reads turbo (`01 93`, which it calls "competitive mode"), angle tuning (`01 94`), button combinations, profile count and names, button mapping or receiver screens. Mousy reads only the features the catalog lists for a model (`WlMouseDriver` `listedFeatures`), so none of these reach a Lamzu.
@@ -392,3 +392,66 @@ Same source, same rules: read-only, macros Blocked, limits per row in `DeviceCat
 - **Other brands on `0x373E`** (`index.ts` lines 63-135): CRDRAKO KO-ONE receiver `006B` (125-8000 Hz), Attack Shark R5 Ultra `0046`/`0047`, R6 `0021`/`0022`, R8 `003A`/`003B` (wired 125-1000, receiver 125-8000, DPI 42000), RAWM Leviathan V4 GT `0098`/`0099` (125-8000, DPI 45000), Vancer Akitsu Medium 3950 `0066`/`0067` and Akitsu 3395 `0009`/`000A` (wired 500-1000, receiver 500-8000, 3395 DPI 26000; hyper mode not listed, the Web HUB disables it, lines 55-59). OpenMouse's web app lists CRDRAKO KO-ONE, Attack Shark R5 Ultra/R6/R8 with these ids (`openmouse` commit `a569d0a`, `src/features/hardware-test/supported-devices-data.ts` lines 111, 123-124, 310). Attack Shark's own driver hands these ids to the Lamzu driver (`src/drivers/attackshark/hid.ts` lines 672-673).
 - **Brand.** Several brands share `0x373E`, so each row carries its brand and `DeviceCatalog.BrandOf(KnownDevice)` returns it; `BrandOf(vendorId)` stays the vendor default ("Lamzu").
 - **Left out.** CRDRAKO KO-ONE wired `006A`, LunaFury LUNA33 wired `0032` and TYPE33 wired `0054`: the mouse answers on target `00` (`mouseTarget: 0x00`, `index.ts` lines 78-99, used at `hid.ts` line 1096), Mousy's driver always sends `02`. LunaFury LUNA33 `0033` and TYPE33 `0084`: their DPI table, active stage and sleep use LunaFury codecs (`hid.ts` lines 306, 357-362, 585). Bootloader ids of `index.ts` lines 37-40 and 178-183. Scyrox and Zaopin (`0x3554`, report-8 flash, `src/scyrox/index.ts` lines 4-10). Attack Shark X3 (page `0x000B`, ids shared). GravaStar (no per-model id).
+
+## 8. Catalog proof (2026-12-20)
+
+User rule (2026-12-20): a model stays in the catalog only with concrete proof that it speaks this protocol (a hardware test record or a USB capture of that model). A vendor model table, a bare id list or "same family" is not proof. Sources: OM = `mouse-protocol` commit `69cc6b9`, OMA = `openmouse` commit `a569d0a` `src/features/hardware-test/supported-devices-data.ts`. OMA's `supported` status is not proof: that table is re-checked against the driver registry (file header), and it lists as `supported` ids OM itself marks untested (Inca `000F`).
+
+### 8.1 Kept
+
+| VID:PID | Model | Proof |
+|---|---|---|
+| `36A7:A866`, `A867` | WLMOUSE Beast Miao (8K receiver, cable) | Validated by the user on hardware (2026-12-19) |
+| `37B0:0009`, `0010` | Lamzu Inca (cable, 8K receiver) | OM `src/lamzu/index.ts:149-150`, `docs/lamzu-inca-testing.md:20` |
+| `37B0:0001` | Lamzu Aurora 8K receiver | OM `src/lamzu/index.ts:173-174` |
+| `373E:0046`, `0047` | Attack Shark R5 Ultra | OM `src/lamzu/index.ts:43` ("Only the R5 Ultra has been seen on hardware") |
+| `373E:0066`, `0067` | Vancer Akitsu Medium 3950 | OM `src/lamzu/index.ts:45-46`; OM `captures/vancer-akitsu-medium/` |
+
+### 8.2 Waiting for proof
+
+| VID:PID | Model | Where the id came from |
+|---|---|---|
+| `36A7:A864`, `A863` | WLMOUSE Huan (cable, 8K receiver shared with Huan M) | OM `src/drivers/vendors.ts:911-936` (`WLMOUSE_PRODUCTS`); WLMOUSE Hub `env-models.json` |
+| `36A7:A859` | WLMOUSE Huan M (cable) | WLMOUSE Hub `env-models.json` only |
+| `36A7:A873`, `A872` | WLMOUSE Strider | OM `vendors.ts:911-936` |
+| `36A7:A875`, `A874` | WLMOUSE Ying | OM `vendors.ts:911-936` |
+| `36A7:A869`, `A868` | WLMOUSE Beast Mini Pro | OM `vendors.ts:911-936` |
+| `36A7:A861`, `A860` | WLMOUSE Beast G | OM `vendors.ts:911-936` |
+| `36A7:A857`, `A856` | WLMOUSE Beast X V2 | OM `vendors.ts:911-936`; `src/wlmouse/beast-x-v2.ts:11-14` (checked against the WLMOUSE Hub, not hardware) |
+| `36A7:A879`, `A878` | WLMOUSE Sword X | OM `vendors.ts:911-936`; OMA:285 `supported` only |
+| `36A7:A886`, `A885` | WLMOUSE Beast Mini | OM `vendors.ts:911-936`; OMA:283 `supported` only |
+| `36A7:A881`, `A880` | WLMOUSE Beast Max | OM `vendors.ts:911-936`; OMA:286 `supported` only |
+| `36A7:A884`, `A883` | WLMOUSE Beast X | OM `vendors.ts:911-936`; OMA:282 `supported` only |
+| `36A7:A871`, `A870` | WLMOUSE Beast X Pro | OM `vendors.ts:911-936`; OMA:284 `supported` only |
+| `36A7:A882` | WLMOUSE 1K receiver (125-1000 Hz) | OM `vendors.ts:932, 940` (`WLMOUSE_MAX_POLLING_HZ`) |
+| `373E:001C`, `001D`, `001E` | Lamzu Maya X (cable, 1K receiver, 8K receiver) | OM `src/lamzu/index.ts:75-77`; OMA:306 `supported` only |
+| `373E:006B` | CRDRAKO KO-ONE 8K receiver | OM `src/lamzu/index.ts:82-85`; OMA:310 `supported` only |
+| `373E:0016`; `37B0:001F` | Lamzu Maya X V2 (8K receiver; cable) | OM `src/lamzu/index.ts:74, 205` |
+| `37B0:000F` | Lamzu Inca 1K receiver | OM `src/lamzu/index.ts:195`; "NOT exercised on hardware" (lines 162-166) |
+| `37B0:0003` | Lamzu Aurora 1K receiver | OM `src/lamzu/index.ts:187` |
+| `37B0:0005`, `000B`, `000C` | Lamzu Tachi | OM `src/lamzu/index.ts:188-190` |
+| `37B0:0007`, `000D`, `000E` | Lamzu Paro Aurora | OM `src/lamzu/index.ts:191-193` |
+| `37B0:0011`, `0013`, `0015` | Lamzu Maya | OM `src/lamzu/index.ts:197-199`; the Maya tested by OM is on `3554:F50F`/`F510` (`docs/lamzu-maya-testing.md:13-16`) |
+| `37B0:0017`, `0019`, `001B` | Lamzu Thorn | OM `src/lamzu/index.ts:200-202`; the Thorn tested by OM is on `3554:F510` (`docs/lamzu-thorn-testing.md:11-13`) |
+| `37B0:001C`, `001E` | Lamzu Tachi Lite | OM `src/lamzu/index.ts:203-204` |
+| `37B0:0021`, `0023` | Lamzu Thorn V2 | OM `src/lamzu/index.ts:206-207` |
+| `37B0:0025`, `0027` | Lamzu Atlantis OG Champion | OM `src/lamzu/index.ts:208-209`; OM's Atlantis OG capture is `25A7:FA7B`/`FA7C` |
+| `37B0:0028`, `002A`, `002B` | Lamzu Atlantis Mini | OM `src/lamzu/index.ts:210-212` |
+| `37B0:002C` | Lamzu Maya M (54H20) | OM `src/lamzu/index.ts:213` |
+| `37B0:002E` | Lamzu 8K receiver shared by Maya M and Thorn V2 | OM `src/lamzu/index.ts:214` |
+| `37B0:0030`, `0032` | Lamzu Thorn V2 (54H20) | OM `src/lamzu/index.ts:215-216` |
+| `37B0:0034`, `0038` | Lamzu DM198, DM198_OP (54H20) | OM `src/lamzu/index.ts:217, 219` |
+| `37B0:0036` | Lamzu Aurora 54H20 8K receiver | OM `src/lamzu/index.ts:218` |
+| `37B0:003A`, `003B` | Lamzu Maya X (54H20) | OM `src/lamzu/index.ts:220-221` |
+| `37B0:003C` | Lamzu Maya (54H20) | OM `src/lamzu/index.ts:222` |
+| `37B0:003E`, `003F` | Lamzu Atlantis Mini (54H20) | OM `src/lamzu/index.ts:223-224` |
+| `37B0:0040` | Lamzu Thorn V2 (54H20 3955) | OM `src/lamzu/index.ts:225` |
+| `37B0:0042` | Lamzu Orcus | OM `src/lamzu/index.ts:226` |
+| `37B0:0044`, `0046`, `0054`, `0050`, `0052`, `0056`, `0058`, `005A` | Lamzu Maya X, Mini (cable, 8K receiver), Maya, Maya M, Orcus V2, LX11, Inca V2 (all LM20) | OM `src/lamzu/index.ts:227-235` |
+| `37B0:0048` | Lamzu Aurora LM20 8K receiver | OM `src/lamzu/index.ts:229` |
+| `373E:0021`, `0022` | Attack Shark R6 | OM `src/lamzu/index.ts:44` ("only the R5 Ultra has been seen on hardware"); OMA:123 `likely` |
+| `373E:003A`, `003B` | Attack Shark R8 | OM `src/lamzu/index.ts:44`; OMA:124 `likely` |
+| `373E:0098`, `0099` | RAWM Leviathan V4 GT | OM `src/lamzu/index.ts:64-65` ("not yet tried on hardware") |
+| `373E:0009`, `000A` | Vancer Akitsu 3395 | OM `src/lamzu/index.ts:50-52` (Arbiter Web HUB table) |
+
+The per-row limits code (`CompxLimitsOf`) and its tests stay; a row moves back with its limits once a capture or a hardware report names the model.

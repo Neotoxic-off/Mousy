@@ -201,6 +201,8 @@ public sealed class SteelSeriesTests
 
     [Theory]
     [InlineData(0x1836, 0xFFC0, 3)]
+    [InlineData(Rival3, 0xFFC0, 3)]
+    [InlineData(Rival3Wireless, 0xFFC0, 3)]
     [InlineData(Aerox3WirelessReceiver, 0x000C, 3)]
     [InlineData(Aerox3WirelessReceiver, 0xFFC0, 0)]
     public void Create_UnlistedIdOrNoVendorCollectionOnInterfaceThree_IsNull(int productId, int usagePage, int interfaceNumber)
@@ -216,14 +218,20 @@ public sealed class SteelSeriesTests
     [Fact]
     public void Catalog_EverySteelSeriesId_IsReadOnly()
     {
-        DeviceCatalog.All.Where(device => device.VendorId == SteelSeriesVendorId).Should().HaveCount(22).And.AllSatisfy(device =>
+        DeviceCatalog.All.Where(device => device.VendorId == SteelSeriesVendorId).Should().HaveCount(2).And.AllSatisfy(device =>
             device.Features.Should().OnlyContain(feature => feature.State == FeatureState.NotValidated));
     }
 
     private static string Request(string commandHex) => "00" + commandHex.PadRight((ReportLength - 1) * 2, '0');
 
-    private static SteelSeriesModel Model(ushort productId) =>
-        DeviceCatalog.SteelSeriesModelOf(SteelSeriesVendorId, productId) ?? throw new ArgumentOutOfRangeException(nameof(productId));
+    // The Rival 3 and Rival 3 Wireless wait for proof outside the catalog; their rivalcfg reads (rival3.py lines 148-152,
+    // rival3_wireless.py lines 71-86) stay tested here.
+    private static SteelSeriesModel Model(ushort productId) => productId switch
+    {
+        Rival3 => new(null, SteelSeriesProtocol.Firmware(0x10)),
+        Rival3Wireless => new(SteelSeriesProtocol.PercentBattery, SteelSeriesProtocol.Firmware(0x90)),
+        _ => DeviceCatalog.SteelSeriesModelOf(SteelSeriesVendorId, productId) ?? throw new ArgumentOutOfRangeException(nameof(productId)),
+    };
 
     private static SteelSeriesDriver Driver(FakeReportTransport transport, ushort productId, bool isReceiver) =>
         new(transport, Model(productId), ReportLength, isReceiver);

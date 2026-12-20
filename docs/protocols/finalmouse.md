@@ -39,9 +39,21 @@ Mousy sends only `(04, 96)`, `(04, 21)` and `(01, 96)` with no payload. **Never 
 
 ## 5. Ids
 
-- In the catalog: Ultralight X receiver `0x0100` (OM `index.ts` line 61; LH), Starlight X receivers `0x0300`, `0x0301` and Starlight X on its cable `0x0310`, `0x0311` (OM `index.ts` lines 57-60).
+- In the catalog: none (section 5.1). `FinalmouseProtocol.Models` keeps the codec of each id below; with no catalog row, `MouseDrivers` never builds a driver.
 - Left out: Ultralight X on its cable `0x0102` (OM `index.ts` line 62): OM's driver does not claim it (`hid.ts` lines 65-70), so its collection is unknown.
 - Not in the catalog (no id in any source): Starlight-12 (row 40; OMA puts it on `0100`, unconfirmed), Ultralight 2, Starlight Pro and Air58 Ninja (rows 54, 86, 92), which have no open driver.
+
+### 5.1 Waiting for proof
+
+User rule (2026-12-20): an id enters Mousy's catalog only with a hardware test record or a capture for that id. OM records none for Finalmouse: `docs/finalmouse-testing.md` is a test checklist for the Ultralight X (its framing is credited to another project) and marks every Starlight X path "unverified on hardware" (lines 17-23); OM has no Finalmouse capture.
+
+| PID | Name | Id source |
+|---|---|---|
+| `0x0100` | Ultralight X receiver (8K) | OM `index.ts` line 61; LH `361d:0100` |
+| `0x0300` | Starlight X receiver | OM `index.ts` lines 57-58 |
+| `0x0301` | Starlight X receiver | OM `index.ts` lines 57-58 |
+| `0x0310` | Starlight X on its cable | OM `index.ts` lines 59-60 |
+| `0x0311` | Starlight X on its cable | OM `index.ts` lines 59-60 |
 
 ## 6. Unknowns
 
