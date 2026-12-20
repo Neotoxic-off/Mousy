@@ -44,65 +44,13 @@ internal static class KeychronProtocol
     // Launcher's POLLING_RATE_VALUE_SCALE: the gear table holds indexes into it (launcher-mouse.ts line 17).
     private static readonly int[] PollingRates = [125, 500, 1000, 2000, 4000, 8000];
 
-    /// <summary>Keychron mice by USB product id, from Launcher's per-model configs (index.ts lines 63-119).</summary>
+    /// <summary>
+    /// Keychron mice by USB product id, with Launcher's DPI range (index.ts lines 63-119). Only the M6 (D060) is proven to
+    /// expose FFC1 (OpenMouse hardware check); the other Launcher rows wait in docs/protocols/keychron-mice.md for that proof.
+    /// </summary>
     public static IReadOnlyDictionary<ushort, KeychronModel> Models { get; } = new Dictionary<ushort, KeychronModel>
     {
-        [0xD033] = new("Keychron M3", 100, 26000),
-        [0xD035] = new("Keychron M1", 100, 26000),
-        [0xD036] = new("Keychron M3 Mini", 100, 26000),
-        [0xD03B] = new("Keychron M2", 100, 26000),
-        [0xD03D] = new("Keychron M2 Mini", 100, 26000),
-        [0xD03F] = new("Keychron M6", 100, 26000),
-        [0xD043] = new("Keychron M4", 100, 26000),
-        [0xD044] = new("Keychron M7", 100, 26000),
-        [0xD048] = new("Keychron M5 8K", 50, 30000),
-        [0xD049] = new("Keychron M6 8K", 50, 30000),
-        [0xD04A] = new("Keychron M3 KM", 50, 26000),
-        [0xD04C] = new("Keychron M3 Combo", 50, 12000),
-        [0xD04D] = new("Keychron M2 Mini Combo", 50, 26000),
-        [0xD04E] = new("Keychron M3 Combo", 50, 12000),
-        [0xD04F] = new("Keychron M3 Mini", 50, 12000),
-        [0xD050] = new("Keychron M3 8K", 50, 30000),
-        [0xD051] = new("Keychron M3 Mini 8K", 50, 30000),
-        [0xD052] = new("Keychron M2 8K", 50, 30000),
-        [0xD053] = new("Keychron M4 8K", 50, 30000),
-        [0xD054] = new("Keychron M1 8K", 50, 30000),
-        [0xD055] = new("Keychron M2 Mini 8K", 50, 30000),
-        [0xD056] = new("Keychron M7 8K", 50, 30000),
-        [0xD058] = new("Keychron BM22", 100, 2400),
-        [0xD059] = new("Keychron M1", 100, 26000),
         [0xD060] = new("Keychron M6", 100, 26000),
-        [0xD061] = new("Keychron BM24", 100, 2400),
-        [0xD062] = new("Keychron BM25", 100, 2400),
-        [0xD063] = new("Keychron BM26", 100, 2400),
-        [0xD064] = new("Keychron M6", 50, 12000),
-        [0xD067] = new("Keychron M6 SE", 50, 12000),
-        [0xD068] = new("Keychron M5", 50, 12000),
-        [0xD069] = new("Keychron M7", 50, 12000),
-        [0xD06B] = new("Keychron LM7", 50, 26000),
-        [0xD06C] = new("Keychron LM7 Ultra", 50, 30000),
-        [0xD06D] = new("Keychron G4", 50, 30000),
-        [0xD06E] = new("Keychron G3", 50, 30000),
-        [0xD06F] = new("Keychron G5", 50, 30000),
-        [0xD070] = new("Keychron BM27", 100, 2400),
-        [0xD073] = new("Keychron M5 SE", 100, 2400),
-        [0xD074] = new("Keychron G3 HE", 50, 30000),
-        [0xD075] = new("Keychron M8", 50, 30000),
-        [0xD076] = new("Keychron M3 V2", 50, 26000),
-        [0xD079] = new("Keychron BM28", 100, 2400),
-        [0xD080] = new("Keychron G4 HE", 50, 30000),
-        [0xD082] = new("Keychron BM28 8K", 50, 6000),
-        [0xD083] = new("Keychron G3 HE", 50, 40000),
-        [0xD084] = new("Keychron T1 HE", 100, 2400),
-        [0xD086] = new("Keychron G6 HE 8K", 50, 40000),
-        [0xD087] = new("Keychron G5 HE", 50, 40000),
-        [0xD08A] = new("Keychron M6 HE 8K", 50, 30000),
-        [0xD08C] = new("Keychron G10 HE", 50, 30000),
-        [0xD091] = new("Keychron M8 HE", 50, 30000),
-        [0xD092] = new("Keychron G9 HE 8K", 50, 30000),
-        [0xD09D] = new("Keychron G6 HE 8K", 50, 40000),
-        [0xD0A2] = new("Keychron G6 HE 8K", 50, 40000),
-        [0xD0A3] = new("Keychron G3 HE", 50, 40000),
     };
 
     /// <summary>A payload-free command on report 0xB3, zero padded to the report length.</summary>

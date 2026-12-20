@@ -26,11 +26,71 @@ Launcher picks the protocol from the collection a device exposes, not from its i
 ## 3. Ids
 
 - Vendor `0x3434` (`vendors.ts:280`).
-- Mice: the 56 Keychron rows of `KEYCHRON_LAUNCHER_MICE` (`index.ts:63-119`), from Launcher's per-model configs (`launcher.keychron.com/static/device/<vid << 16 | pid>/json/v3.json`). Mousy's catalog takes them all, with the DPI range of each row; the family attaches only when the `0xFFC1` collection is present, so a model that turns out to speak "1k" is listed but not opened.
+- Mice: only the M6 `0xD060` is in the catalog: it is the one model proven to expose `0xFFC1` (OM hardware check, `index.ts:7-10`). The other 55 rows of `KEYCHRON_LAUNCHER_MICE` (`index.ts:63-119`, from Launcher's per-model configs) stay out until a capture or a hardware report shows which protocol each speaks (user decision, 2026-12-20: no concrete proof, not in the catalog).
 - Left out:
   - `0xD085` "JamesDonkey RSR7 Ultra+" (`index.ts:120`): another brand on Keychron's vendor id.
   - Receivers (`index.ts:122-132`): `D024` CANDYSIGN Link, `D026` Link-KM, `D027` Receiver, `D028` Ultra-Link 8K, `D029` Link-KM Type C, `D030`/`D031` Link, `D05A` TurboLink 8K. Link-KM is shared with keyboards, and through a receiver the active link byte and the paired model need the `0xB5 0x02` and `0x03` reads (`mouse-8k-hid.ts:826-858`).
 - A Keychron keyboard (e.g. `040C`, OMA `keychron-keyboard.test.ts:10`) is never claimed: the family needs a mouse whose id is in the model table (`KeychronFamily`, tests in `KeychronTests`).
+
+### 3.1 Launcher rows waiting for proof
+
+| PID | Name | DPI range |
+|---|---|---|
+| `D033` | Keychron M3 | 100-26000 |
+| `D035` | Keychron M1 | 100-26000 |
+| `D036` | Keychron M3 Mini | 100-26000 |
+| `D03B` | Keychron M2 | 100-26000 |
+| `D03D` | Keychron M2 Mini | 100-26000 |
+| `D03F` | Keychron M6 | 100-26000 |
+| `D043` | Keychron M4 | 100-26000 |
+| `D044` | Keychron M7 | 100-26000 |
+| `D048` | Keychron M5 8K | 50-30000 |
+| `D049` | Keychron M6 8K | 50-30000 |
+| `D04A` | Keychron M3 KM | 50-26000 |
+| `D04C` | Keychron M3 Combo | 50-12000 |
+| `D04D` | Keychron M2 Mini Combo | 50-26000 |
+| `D04E` | Keychron M3 Combo | 50-12000 |
+| `D04F` | Keychron M3 Mini | 50-12000 |
+| `D050` | Keychron M3 8K | 50-30000 |
+| `D051` | Keychron M3 Mini 8K | 50-30000 |
+| `D052` | Keychron M2 8K | 50-30000 |
+| `D053` | Keychron M4 8K | 50-30000 |
+| `D054` | Keychron M1 8K | 50-30000 |
+| `D055` | Keychron M2 Mini 8K | 50-30000 |
+| `D056` | Keychron M7 8K | 50-30000 |
+| `D058` | Keychron BM22 | 100-2400 |
+| `D059` | Keychron M1 | 100-26000 |
+| `D061` | Keychron BM24 | 100-2400 |
+| `D062` | Keychron BM25 | 100-2400 |
+| `D063` | Keychron BM26 | 100-2400 |
+| `D064` | Keychron M6 | 50-12000 |
+| `D067` | Keychron M6 SE | 50-12000 |
+| `D068` | Keychron M5 | 50-12000 |
+| `D069` | Keychron M7 | 50-12000 |
+| `D06B` | Keychron LM7 | 50-26000 |
+| `D06C` | Keychron LM7 Ultra | 50-30000 |
+| `D06D` | Keychron G4 | 50-30000 |
+| `D06E` | Keychron G3 | 50-30000 |
+| `D06F` | Keychron G5 | 50-30000 |
+| `D070` | Keychron BM27 | 100-2400 |
+| `D073` | Keychron M5 SE | 100-2400 |
+| `D074` | Keychron G3 HE | 50-30000 |
+| `D075` | Keychron M8 | 50-30000 |
+| `D076` | Keychron M3 V2 | 50-26000 |
+| `D079` | Keychron BM28 | 100-2400 |
+| `D080` | Keychron G4 HE | 50-30000 |
+| `D082` | Keychron BM28 8K | 50-6000 |
+| `D083` | Keychron G3 HE | 50-40000 |
+| `D084` | Keychron T1 HE | 100-2400 |
+| `D086` | Keychron G6 HE 8K | 50-40000 |
+| `D087` | Keychron G5 HE | 50-40000 |
+| `D08A` | Keychron M6 HE 8K | 50-30000 |
+| `D08C` | Keychron G10 HE | 50-30000 |
+| `D091` | Keychron M8 HE | 50-30000 |
+| `D092` | Keychron G9 HE 8K | 50-30000 |
+| `D09D` | Keychron G6 HE 8K | 50-40000 |
+| `D0A2` | Keychron G6 HE 8K | 50-40000 |
+| `D0A3` | Keychron G3 HE | 50-40000 |
 
 ## 4. Commands Mousy reads
 

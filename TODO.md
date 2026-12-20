@@ -49,7 +49,7 @@ State on 2026-12-19: build, format and tests pass (162/162). No code change is h
 - Not verified: no model of this wave was tested on hardware; WLMOUSE wired links keep the 8000 Hz default (OpenMouse caps only A882).
 
 ## Keychron mice (2026-12-20)
-- Done, read-only: Keychron mice on the cable, Launcher "8k" protocol on page 0xFFC1 (56 ids from OpenMouse's Launcher model table; reads status 0x06 and firmware 0x04 only). Spec: docs/protocols/keychron-mice.md.
+- Done, read-only: Keychron mice on the cable, Launcher "8k" protocol on page 0xFFC1 (M6 D060 only: the other 55 Launcher ids have no proof they expose 0xFFC1, listed in the doc; reads status 0x06 and firmware 0x04 only). Spec: docs/protocols/keychron-mice.md.
 - Left out: Link receivers (Link-KM shared with keyboards), 1K protocol (page 0x8C, not vendor-defined), 4K and 8K Nordic (page 0xFF0A, other protocols), Nape Pro (VIA page 0xFF60), JamesDonkey RSR7 (other brand).
 - Not verified: no Keychron mouse tested; firmware with separate X/Y DPI or per-link polling sets and Bluetooth links may show stale values (shortcut in KeychronProtocol.DecodeStatus).
 

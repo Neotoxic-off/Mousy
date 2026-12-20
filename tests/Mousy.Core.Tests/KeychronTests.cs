@@ -228,7 +228,6 @@ public sealed class KeychronTests
 
     [Theory]
     [InlineData(0xD060)]
-    [InlineData(0xD0A3)]
     public void Create_ModelWithItsFfc1Collection_OpensOnlyThatCollection(int productId)
     {
         RecordingOpener opener = new();
@@ -245,6 +244,7 @@ public sealed class KeychronTests
     [InlineData(KeychronVendorId, KeychronKeyboard, DeviceKind.Mouse, 0xFFC1, 64)]
     [InlineData(KeychronVendorId, M6, DeviceKind.Keyboard, 0xFFC1, 64)]
     [InlineData(KeychronVendorId, 0xD029, DeviceKind.Mouse, 0xFFC1, 64)]
+    [InlineData(KeychronVendorId, 0xD0A3, DeviceKind.Mouse, 0xFFC1, 64)]
     [InlineData(KeychronVendorId, 0x0440, DeviceKind.Mouse, 0xFF60, 33)]
     [InlineData(KeychronVendorId, M6, DeviceKind.Mouse, 0xFF60, 33)]
     [InlineData(KeychronVendorId, M6, DeviceKind.Mouse, 0x008C, 64)]

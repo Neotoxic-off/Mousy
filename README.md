@@ -34,7 +34,7 @@
 | Redragon | M612 Predator, M908 Impact | Read-only until validated |
 | Finalmouse | UltralightX, Starlight X | Read-only until validated |
 | SteelSeries | Aerox 3/5/9 Wireless, Prime Wireless, Prime Mini Wireless, Rival 3, Rival 3 Wireless (battery or firmware; DPI and polling are write-only) | Read-only until validated |
-| Keychron | M, G, LM and BM mice on the cable (56 ids, Launcher "8k" protocol) | Read-only until validated |
+| Keychron | M6 on the cable (Launcher "8k" protocol) | Read-only until validated |
 | ASUS | ROG Gladius, Harpe Ace, Chakram, Keris, Spatha X, Strix Impact/Carry, Pugio, Buzzard and TUF Gaming mice (35 ids; not the Omni receiver) | Read-only until validated |
 | HyperX | Pulsefire Haste 2 S, Pulsefire Haste 2 Wireless (cable and receiver) | Read-only until validated |
 | Glorious | Model O Eternal | Read-only until validated |
